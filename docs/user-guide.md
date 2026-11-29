@@ -44,7 +44,7 @@ the [README](../README.md). Using it away from home is covered in
    it.
 3. Enter your licence key: WealthHorizon asks for it straight after you
    register. Paste it in and click **Activate**. (If you chose "I'll do this
-   later", it is under **System Admin → Licence → Activate on this machine**.) Until a key is active you can look around, but you cannot add or
+   later", it is under **System Admin → Licence & storage → Activate on this machine**.) Until a key is active you can look around, but you cannot add or
    change anything.
 4. Turn on **two-factor authentication**: open **My Account** (your name at
    the foot of the menu) and, under **Two-factor authentication**, choose
@@ -53,11 +53,15 @@ the [README](../README.md). Using it away from home is covered in
 
 Finding your way around:
 
-- The menu groups the pages: **Overview**, **Portfolio**, **Tax & Planning**,
-  **People & access**, **Tools** and **System**. It starts across the top; to
+- The menu groups the pages by what you do: **Overview** (where you stand),
+  **Money** (Accounts, Payees, Categories, Recurring, Cash Flow, the Month-end
+  Plan and Renewals), **Portfolio**, **Tax**, **Planning**, **People &
+  access**, **Tools** and **System**. It starts across the top; to
   move it, use the four-arrow **Navigation position** button beside your name
   and choose left, right, top or bottom. The **WealthHorizon logo** takes you
-  back to your home page from anywhere.
+  back to your home page from anywhere. **Ask Alfred**, **Help** and **Quick
+  Access** are at the top too: beside the logo on a phone, in the bar on a
+  computer.
 - There are three looks: **Light**, **Dark** and **Blue mode**.
 - **Compact** row spacing is the starting point in every theme: with a mouse,
   each account and transaction is on one line, as in Money. On a phone, an
@@ -83,8 +87,8 @@ Other people in your household can have their own sign-in. Invite them under
 not change them.
 
 Someone who keeps their money separately (a brother, say) can have a household
-of their own on the same WealthHorizon: add them under **System Admin → Add
-user**. A household licence counts people, 4 on Standard and 8 on Pro, whichever
+of their own on the same WealthHorizon: add them under **System Admin → Users
+→ Add user**. A household licence counts people, 4 on Standard and 8 on Pro, whichever
 household each is in.
 
 ## 2. Bringing in your Money file
@@ -361,7 +365,7 @@ time.
 
 ## 11. Your licence
 
-- You activate your key once, under **System Admin → Licence**. The key works
+- You activate your key once, under **System Admin → Licence & storage**. The key works
   on one machine at a time. If a key is refused, the Licence card says why in
   plain English (for example, that it is already in use on another
   installation and how to release it there) and what to do.
@@ -377,14 +381,14 @@ time.
 - If the licence provider reports your key as expired without saying when, the
   Licence card says so and when it last checked. If you have renewed, press
   **Check now**.
-- Moving to a new machine: **System Admin → Licence → Move this licence** on
+- Moving to a new machine: **System Admin → Licence & storage → Move this licence** on
   the old one first, then activate the key on the new one. The
   [README](../README.md#moving-to-another-machine) has the full steps.
 
 ## 12. Help and feedback
 
 - **Help**, in the top bar, explains the page you are on.
-- **Ask Alfred**, the chat button above Help at the bottom right, answers
+- **Ask Alfred**, the chat button beside Help at the top, answers
   questions about your own money in plain words: what you spent on
   subscriptions this month, which bills are due, how your net worth has
   changed, how your investments have done. It works with AI switched off; if
