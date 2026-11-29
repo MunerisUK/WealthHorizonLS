@@ -20,6 +20,272 @@ Back up before every update.
 
 ---
 
+## B1510
+
+*29 November 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1510.exe` on the
+  [B1510 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1510).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1510`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **A payslip's non-taxable payments are read as such.** Reading a payslip
+  PDF, a payment the payslip marks as not taxed, such as "Misc Travel NP NT"
+  on an NHS payslip (NT means non-taxable), was counted as ordinary pay, which
+  overstated what you earned and understated your tax rate. It is now filed as
+  Non-taxable pay, as are payments described as non-taxable or tax free.
+- **The top menu bar no longer flickers on an iPad.** On some iPads the menus
+  at the end of the bar switched back and forth between showing in the bar and
+  folding into More, several times a second, so nothing could be tapped. The
+  bar now settles on one arrangement and keeps it until the screen changes
+  size, for example when the iPad is turned.
+- **Ask Alfred's question box and Ask button are the same height.** On a phone
+  the box stood taller than the button beside it. They now sit on one line,
+  level, each a comfortable size to tap. Enter still asks.
+- **"The model server could not be reached" says why.** Testing an AI
+  connection now says whether the machine answered but nothing was listening
+  on that port, nothing answered at all, or the name was not found. An Ollama
+  address on another port than Ollama's own (11434) says so, since that is the
+  usual mistake.
+- **Ask Alfred is no longer sold as Pro.** Alfred answers from your own
+  records and needs no model, but its address begins `/ai/` and the licence
+  gate matched on that, so a Standard household was refused a feature that
+  would have worked for them. Alfred now answers on every edition. AI
+  assistance is still Pro, and the line is held where it belongs: at the call
+  to the model, so every feature that reaches for one is covered, not just the
+  ones whose address happens to start `/ai/`. On Standard a question Alfred
+  cannot read itself gets the shorter answer rather than a refusal.
+- **A backup keeps the days you spent in each country.** The days recorded for
+  each person, country and tax year (Tax profiles, Days in each country) were
+  left out of a backup, so a restore came back without them and Tax Summary
+  could no longer say where anybody had spent the year. Every backup carries
+  them now, and a restore puts them back.
+- **The build number shows again in Blue Classic and Dark.** In the top bar it
+  had taken on the page's dark text, which on Blue Classic's navy bar could
+  not be seen, and was faint on Dark. It is now drawn in the bar's own text
+  colour on every look.
+- **The Month-end plan shows the accounts that pay your bills.** A current
+  account marked Not in net worth was left out of *What each account sees this
+  month*, and switching it into the plan did nothing. Switched in, it is now
+  in, whatever its net worth setting.
+- **The WealthHorizon icon shows in the browser tab on a Docker install.** The
+  Docker image was built without the folder holding the icon, so the tab was
+  blank, and the app could not be added to a phone's home screen with its icon
+  or work offline. The Windows install was not affected.
+- **Two accounts with the same name are listed apart in Reports.** Listings
+  grouped by account used to merge two accounts that share a name into one
+  group; each is now its own.
+- **A licence key that is refused says why, in plain English.** Activating a
+  key that was already in use on another installation showed a single word,
+  "LICENCE". The Licence card now says what happened and what to do: for
+  example, that the key is already in use on another installation and how to
+  release it there, that the key is not recognised and should be copied again
+  in full, that it has expired or been switched off, or that the licence
+  server could not be reached and nothing has changed. The daily licence check
+  reports its result in the same words.
+- **An import no longer adds a second copy of a category you already have.** A
+  category in the file whose name differs from one of yours only in capitals,
+  punctuation or spacing (for example "car-insurance" beside "Car Insurance")
+  is now filed under yours, at any level, instead of being added beside it.
+- **Money's categories are no longer filed under EXPENSE and INCOME.** Money
+  keeps every category under one of those two, and an import made them two
+  categories with everything beneath them, beside WealthHorizon's own. An
+  import now files each category at the top level, as an expense or income
+  category as Money had it. If you imported before, Categories offers to
+  **bring them out** in one go, joining any with the same name as one you
+  already have.
+- **The crosshair on a chart is where your pointer is.** On a wide screen the
+  net worth chart (and the Cash Flow and Dividend Tracker charts) lined up in
+  the middle but drifted further off towards either edge. They now follow the
+  pointer exactly.
+- **A US household's charts use US words.** The net worth and Wealth Over Time
+  charts say *Retirement accounts* and *Investments (taxable)* instead of
+  Pensions, ISA and GIA, and the Dashboard no longer shows the UK's year-end
+  allowances, CGT exempt amount or dividend allowance to a household outside
+  the UK.
+- **Start again shows its progress, and is still there when you come back.**
+  It sat at "0 of 252,000" until it had finished; it now counts its steps.
+  Leaving the page and coming back showed nothing, and pressing the button
+  again reported a Start again already done; the card now picks up one still
+  running, or says what one that finished while you were away did.
+- **AI Assistance keeps every change you make before saving.** A change made
+  just as the page appeared could be undone, so switching AI on and saving
+  sometimes saved it switched off.
+- **Spreadsheets are read more safely.** The part of WealthHorizon that reads
+  Excel files was an old version with two known faults: a deliberately crafted
+  workbook could interfere with the program or slow it right down. It is now
+  the maker's fixed version, and the Microsoft Money file reader has a similar
+  small fix. Nothing changes in how imports and exports look or work.
+
+Added or enhanced:
+
+- **About WealthHorizon.** A new page with the build number (to quote to
+  support, with a button to copy it) and the legal information for the UK, the
+  EU and the US: who makes WealthHorizon and who runs your installation, your
+  privacy rights and where to complain, that your information is not sold or
+  shared, what is kept in your browser, that the figures are not advice, an
+  accessibility statement, and the open-source software inside it. Open it
+  from the build number, from About WealthHorizon in the phone menu, or from
+  About & legal on the sign-in page before signing in.
+- **Legal details in System Admin.** Whoever runs an installation enters who
+  they are (name, address, company number, privacy contact, ICO number, GDPR
+  representatives, regulatory status, complaints, terms and privacy-notice
+  links), and About WealthHorizon shows them.
+- **A set-up wizard for a new installation.** The first administrator is
+  walked through what the installation needs, one step at a time: its address,
+  email (with a test send), security, and legal details. Every step except the
+  address can be skipped and done later in System Admin, where the wizard can
+  also be run again. Existing installations are not shown it.
+- **Read a payslip PDF from the transaction.** Edit transaction on a salary
+  now offers Payslip PDF… (or More → Read a payslip PDF…): choose the PDF, on
+  an iPhone from Files, and WealthHorizon fills in the lines so there are no
+  numbers to type. On a salary you split by hand, Replace the lines puts the
+  payslip's lines in place of yours, still checked against what the bank paid.
+- **Non-taxable pay on a payslip.** Alongside Pay, Deduction and Employer, a
+  payslip line can now be Non-taxable pay, for expenses repaid through payroll
+  or a tax-free allowance. It counts towards what reached your bank and shows
+  on its own "Not taxed" row, but is left out of what you earned and what you
+  were taxed on. On a phone, each payslip line is now two rows, so the
+  description and category are no longer cut to a few letters.
+- **A Money import says where each account stops matching Money.** When an
+  import from Microsoft Money finishes, every cash account is checked against
+  Money at each year-end. For an account that differs, the result names the
+  first year its balance here parts company with Money's, with both balances
+  and that year's entries on each side, so you go straight to the wrong
+  entries instead of exporting both registers and comparing them row by row. A
+  link opens that account's entries for that year in Search, in a new tab.
+  Search can now be opened on one account and a date range from a link.
+- **See what you dismissed on Needs attention, and put it back.** Under the
+  list, **Dismissed** opens each item you have dismissed with its note, who
+  dismissed it and when. **Restore** puts one back on the list.
+- **Dismiss on Needs attention goes in one tap.** It no longer asks why the
+  item is not a problem first. To leave a note, choose **Add a note**, type
+  it, then **Save and Dismiss**. Who dismissed what, and when, is still
+  recorded either way.
+- **Start with a sample household.** The set-up wizard for a new installation
+  ends by offering the Smith family: John, sixty-two, and Sarah, with
+  twenty-six years of their money (about thirty thousand transactions across
+  banks, investments, pensions and property) while they lived in the UK, Dubai
+  and Lisbon. John took the tax-free cash from his SIPP at sixty and draws an
+  income from it. It is a household of its own, signed in to as **johnsmith**
+  with a password you choose, so your own household stays empty for your real
+  figures; delete johnsmith in System Admin to remove it. Each release also
+  carries it as a file, `WealthHorizon-Sample-John-Smith.wealthhorizon.json`,
+  to restore under Tools, Backup.
+- **The top menu bar has its arrows back, and More.** Where the menus do not
+  all fit, the bar scrolls again behind its **‹ ›** arrows, a menu at a time,
+  and **More** at the end of the bar lists the menus out of view, so you can
+  go straight to one, such as System, without scrolling. More is easy to spot:
+  an outlined button with the number of menus it holds, whose names show when
+  you point at it.
+- **Delete by ticking, starting with the Month-end plan.** Entries no longer
+  each have a bin. Tick one or many (the box in the heading ticks them all),
+  then one **Delete** above the list, which asks once and says which of them
+  repeat. The rest of WealthHorizon follows in the next releases.
+- **Choose the Month-end plan's accounts from the plan.** **Choose accounts**,
+  beside *What each account sees this month*, lists your current, savings,
+  card and loan accounts: tick the ones that pay your bills, untick the ones
+  you never touch. Each account's name in the plan now opens its transactions,
+  and the back arrow brings you back.
+- **Risk Pyramid: close a tier to one line.** Tap Foundation, Security, Growth
+  or Speculative (▼) to close it to its heading, total and share (▶), and tap
+  again to open it. Each tier stays as you left it while you move around
+  WealthHorizon.
+- **Names are links, starting with the Risk Pyramid.** A holding's name opens
+  its account with that holding open; an account's name opens the account.
+  More pages follow in the next releases.
+- **← takes you back to where you were.** Back or Forward to a page returns
+  you to the same place on it, with sections you closed still closed and the
+  plan you chose still chosen. The ← on an account's page now goes back to the
+  page you came from, such as the Risk Pyramid, rather than always to
+  Accounts; opened directly, it still goes to Accounts.
+- **More names are links.** Account and investment names now open their page
+  on Wealth Over Time, Net Worth, Stocks & Shares, Cash Flow, the Estate
+  planner, Irish funds on Tax, Reports (cards, loans, bonds, performance,
+  balance history, Account Balances), the Wealth Report, the Monthly Pack and
+  Search. Capital gains and dividends follow.
+- **Capital gains and dividends: names are links.** On Tax, the CGT Optimiser
+  and the Dividend tracker, each holding opens its account with that holding
+  open, and each account opens the account. This includes US sales and losses
+  to harvest.
+- **More names are links in Reports and Stocks & Shares.** Investment and
+  transaction listings, a loan's "paid from" and "secured on" accounts, the
+  accounts each kind covers in Performance, and the names beside the Stocks &
+  Shares charts now open their page.
+- **Delete by ticking: transactions, accounts, instruments and users.** The
+  account register, Accounts, Prices and System Admin's users now delete the
+  same way: **Select**, tick one or many, then one **Delete**, with **Clear**
+  and **Done** beside it. The bins on each transaction and each user are gone.
+  Deleting a transaction that was posted to two accounts names the other
+  account before anything happens, as before. A row hidden by a filter is no
+  longer deleted along with the ticked rows you can see.
+- **Delete by ticking: more lists.** Recurring, category rules, FX pairs and
+  rates, Wealth Over Time's snapshots, an instrument's recent prices, base
+  rates, financial institutions and import profiles have lost the bin on each
+  row: tick one or many, then one **Delete**. An institution your accounts
+  still name has no tick box, since it cannot be removed yet.
+- **Delete by ticking: planning, tax, goals and alerts.** The Planner's
+  scenarios, pensions, State Pensions, income streams and inflation schedules;
+  Tax's rate profiles, day counts and residency records; goals; regular items
+  in What the plan knows; planning notes; gifts on the Estate planner; and
+  alert rules now delete the same way. A planning note you cannot delete (a
+  colleague's) is now said, where it used to fail silently.
+- **Delete by ticking: everywhere else.** An account's documents and
+  valuations, documents attached to a transaction, Tax & ID references,
+  addresses, Documents, backup snapshots, saved reports, vulnerability flags,
+  suitability reports, recorded corporate actions and System Admin's wrapper
+  mappings now delete the same way, and a phone's account card no longer has a
+  Delete account of its own (use **Select to delete…**). Removing someone from
+  the family, withdrawing a nominee and revoking an adviser, a portal link or
+  an API key keep their own button, now without a bin on it, since they end
+  access rather than delete anything. A document or valuation that could not
+  be deleted is now said, where it used to fail silently.
+- **Set up your categories on one screen, as in Money.** Categories now opens
+  with the whole list: Expense, then Income, A–Z, each subcategory under its
+  parent, with its Category Group, tax line and number of transactions. Choose
+  a category to see its latest transactions and total this year, and to rename
+  it, set it to income or expense, or change its group or comment, all beside
+  the list. **New**, **Move**, **Merge into** and **Delete** work from the
+  same screen. When you type a new category, here or in a transaction,
+  WealthHorizon tells you if you already have one like it. **Tidy up** lists
+  categories that look like one under two names, such as "Bank Chrg" and "Bank
+  Charges", to merge or to mark as different.
+- **Totals in your own currency on the Accounts page.** Where your accounts
+  are in more than one currency, **Show totals in …** converts each section's
+  total, and the grand total, into your household's currency at the latest
+  rates on file, as Money does. **Show each currency** goes back. Your choice
+  is remembered on that device.
+- **Start again can keep your settings.** Tick **Keep my categories, payees,
+  rules and account settings** before you type RESET, and only your accounts,
+  transactions, investments and plans are cleared. Your next import starts
+  each account from the settings it had (type, tax treatment, jurisdiction),
+  so re-importing your Money file no longer means setting everything up again.
+- **The bank is not said twice on the Accounts page.** Where an account's name
+  already names its bank ("Barclays Current" at Barclays Bank plc), the line
+  under it no longer repeats it. The logo and the tooltip still do.
+- **Money's Category Groups come across with your categories.** A Money import
+  now sets each category's Category Group as Money had it, for the groups
+  named so far (Car Expenses, Bank Charges, Clothing Expenses and Childcare
+  Expenses). A group you set yourself is kept. You can set or change any
+  category's group on the Categories screen.
+- **Account numbers come across from Money.** Where Money kept an account's
+  number readable, the import brings it into the account's details. Money
+  usually stores them scrambled; those cannot be read, and the import says how
+  many there were so you can type them in.
+- **An investment account says where its trades' money goes.** Beside the
+  tabs: each buy takes its money from the account's cash register, named, and
+  each sale or dividend pays into it. Choose **Cash** to see it.
+- **Two short questions for testers.** After your first import that works, and
+  when your first forecast has loaded on the Planner, the app asks once how it
+  went: *It went well*, *Something was wrong* or *Not sure*, with room for a
+  note. It is sent like a Feedback report, with the build and the page and
+  none of your figures. **Not now** stops it asking on that device.
+
+---
+
 ## B1442
 
 *28 November 2026*
@@ -171,7 +437,7 @@ Added or enhanced:
   deleted (Accounts → ⋯), like a deleted transaction. Restore puts it back
   with its changes for single months, matched again to the transactions that
   paid it.
-- **The third look is now called Blue mode.** The look after light and dark
+- **The third look is now called Blue Classic.** The look after light and dark
   has a new name. It looks the same, and if you use it, it stays chosen.
 - **The Risk Pyramid's lists are tighter.** Each holding in a tier now takes
   two lines instead of three: its name with its value and share side by side
@@ -539,7 +805,7 @@ Fixed:
 
 - **The all releases link on What's new can be read in every skin.** It kept
   the browser's own dark blue, which all but vanished on the dark skin and on
-  the Blue mode skin's blue title band. It now takes the heading's text
+  the Blue Classic skin's blue title band. It now takes the heading's text
   colour, underlined.
 - **Dropping a file onto an import box reads it.** The Import, Import
   transactions, Import accounts and balance-history boxes said "Drop a file"
@@ -618,14 +884,14 @@ Added or enhanced:
   dated after today, the ones the balance leaves out until their date, has a
   light grey background, so they stand apart whichever way the register is
   sorted, newest first included. Every skin has its own grey: light, dark and
-  Blue mode.
+  Blue Classic.
 - **The release notes page has a theme picker.** In its title bar choose
   **System**, which follows your device's light or dark setting, **Light**,
-  **Dark** or **Blue mode**, the same as the app's skins. The page remembers
-  your choice next time you open it.
+  **Dark** or **Blue Classic**, the same as the app's skins. The page
+  remembers your choice next time you open it.
 - **Compact rows.** Profile → Text size and row spacing has Row spacing:
   Comfortable or Compact. Compact fits more accounts and transactions on the
-  screen, as Money does. Blue mode starts compact until you choose.
+  screen, as Money does. Blue Classic starts compact until you choose.
 - **Create a category as you categorise.** Typing a name no category has into
   a transaction's Category now offers "Create category: …" first, and the
   field says it is created when you save. (Typing a new name always created
@@ -1356,10 +1622,10 @@ Fixed:
   password-protected. Enter the password…" with nowhere to enter it. The
   password error is now found inside the wrapping, and the tests lock a Money
   file and send it through the real engine.
-- **"Show inactive" can be seen in the Blue mode look.** On Accounts the
+- **"Show inactive" can be seen in the Blue Classic look.** On Accounts the
   switch sat on the navy title banner in dark grey and was all but invisible.
   It is now light on the navy, and a white track with a navy thumb when on.
-- **Everything on Blue mode's blue banner can be read.** An account page's
+- **Everything on Blue Classic's blue banner can be read.** An account page's
   name, its back arrow and its subtitle were dark grey on the navy banner and
   all but invisible; on an investment account **Transfer cash** was white on
   white; and the subtitles on Planner, Planning, Profile and Renewals were
@@ -1375,12 +1641,12 @@ Fixed:
 - **A long account name is shown in full at the top of its page.** The name is
   a button (it opens the account switcher), and the title row held every
   button in it to one height so the controls line up; a name long enough to
-  wrap lost its second line. Sooner in Blue mode, whose Tahoma is wider, but
-  in every skin.
-- **Blue mode's text is no longer larger than the other looks'.** Money is set
-  in Tahoma at the same sizes as light and dark, and Tahoma is the bigger face
-  (its x-height is about 9% taller), so a tester found it too large. With a
-  mouse it now draws itself at 92%; on a touch screen it stays full size so
+  wrap lost its second line. Sooner in Blue Classic, whose Tahoma is wider,
+  but in every skin.
+- **Blue Classic's text is no longer larger than the other looks'.** Money is
+  set in Tahoma at the same sizes as light and dark, and Tahoma is the bigger
+  face (its x-height is about 9% taller), so a tester found it too large. With
+  a mouse it now draws itself at 92%; on a touch screen it stays full size so
   its controls stay large enough to tap.
 - **The top menu bar clipped its last groups, and the side rail's foot took a
   third of the rail.** The menu strip was never allowed to be narrower than
