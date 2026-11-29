@@ -20,6 +20,66 @@ Back up before every update.
 
 ---
 
+## B1524
+
+*29 November 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1524.exe` on the
+  [B1524 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1524).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1524`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **Less empty space above your accounts on a phone.** The totals at the top
+  of Accounts took four rows, with ⓘ and **Show totals in …** each on a row of
+  its own. They now sit beside *Totals by currency*, with the figures on the
+  row below.
+- **Categories and Payees are back in the menu for an administrator who is
+  also an adviser.** They had moved to Overview, which that menu does not
+  show, so they could not be found, on a phone or a computer. They are now at
+  the top of System for you.
+- **No more buttons covering your balances.** Ask Alfred, Help and Quick
+  Access were round buttons floating at the right edge of every page, over the
+  end of each balance on a phone and the last column of a table on a computer.
+  They are now at the top: right of the logo on a phone, in the bar beside
+  Help on a computer, and at the foot of the menu if you keep it at the side.
+- **On Windows, a failed request no longer stops WealthHorizon for everyone.**
+  If WealthHorizon couldn't read one of its own files, for example while an
+  update was replacing it, the whole program stopped and restarted, and
+  anything in progress, such as an import, broke off with "could not reach
+  WealthHorizon". It now answers and carries on. If the server stops part-way
+  through an answer, the page now says so instead of waiting for ever, and the
+  log says what happened.
+- **Your choices on the import's review list are no longer lost.** A click on
+  the page behind the review closed it, and every type, tax treatment and
+  unticked account went with it. A click there now does nothing, and Cancel or
+  Esc asks first once you've changed something. Your choices are also saved as
+  you make them: the next time you open a file, after closing the window,
+  after an import or after any Start again, the list starts as you left it,
+  and the accounts you unticked stay unticked. **Start from the file instead**
+  forgets them.
+
+Added or enhanced:
+
+- **The menus are grouped by what you do.** **Overview** is where you stand
+  (Home, Net Worth, Wealth Over Time, Needs attention, Search). A new
+  **Money** menu holds the day to day: Accounts, Payees, Categories,
+  Recurring, Cash Flow, the Month-end Plan, What the Plan Knows and Renewals.
+  **Tax & Planning** is now two menus: **Tax** (Tax, CGT Optimiser, Tax
+  Summary and Tax Software Export, which was under Tools) and **Planning**
+  (Planning, Advanced Planner, Pension Calculator, Goals, Estate & IHT
+  Planner). Dividend Tracker joins **Portfolio**, Family joins **People &
+  access**, and Import Profiles joins **Tools**. The phone's tabs are
+  unchanged.
+- **System Administration in tabs.** The page was one long scroll. It now has
+  a tab for each part: **Users**, **Licence & storage**, **Settings**, **Tax
+  rates**, **Account types**, **Backup** and **Audit log**. **Select** and
+  **Add user** show on the Users tab, and a link can open a tab directly.
+
+---
+
 ## B1510
 
 *29 November 2026*
