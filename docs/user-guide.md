@@ -35,7 +35,13 @@ the [README](../README.md). Using it away from home is covered in
 1. Open WealthHorizon: on Windows, the **WealthHorizon** shortcut or
    `http://localhost:8082`; with Docker, `http://<your-server>:8082`.
 2. Choose **Register** and create your account. The first account on a new
-   install becomes the **System Administrator**, so make this one yours.
+   install becomes the **System Administrator**, so make this one yours. A
+   set-up wizard walks you through what the installation needs (its
+   address, email, security and legal details), and at the end offers a
+   **sample household**: the Smith family, with twenty-six years of their
+   money, signed in to as `johnsmith`, so you can look around without
+   touching your own figures. Delete `johnsmith` in **System Admin** to remove
+   it.
 3. Enter your licence key: WealthHorizon asks for it straight after you
    register. Paste it in and click **Activate**. (If you chose "I'll do this
    later", it is under **System Admin → Licence → Activate on this machine**.) Until a key is active you can look around, but you cannot add or
@@ -62,7 +68,10 @@ Finding your way around:
   and the total tiles at the top of pages, so more fits on the screen.
 - The **Accounts** page has the title and its buttons on one line (including
   **Import**, for a bank file), with **Totals by currency** across the page
-  beneath; the **ⓘ** at the end of the totals explains them.
+  beneath; the **ⓘ** at the end of the totals explains them. Where your
+  accounts are in more than one currency, **Show totals in …** converts each
+  section's total, and the grand total, into your household's currency, as
+  Money does; **Show each currency** goes back.
 - In a **US household** WealthHorizon uses US spelling and terms (Checking,
   Tax treatment, Favorites); everywhere else it uses UK spelling.
 - **Quick Access** (the lightning-bolt button, or **Ctrl+K** / **Cmd+K**)
@@ -117,16 +126,31 @@ Money line by line:
   entered. They come across, but no balance counts them, just as in Money.
 
 Splits, memos, payees and categories all come across, and Money's
-`Parent : Child` categories become a proper hierarchy. Closed accounts come
+`Parent : Child` categories become a proper hierarchy. Money's **EXPENSE** and
+**INCOME** are not brought across as categories: each category is filed at the
+top level as an expense or an income category, as Money had it. A category
+that differs from one you already have only in capitals, punctuation or
+spacing joins the one you have. Money's **Category Group** comes across for the
+groups named so far, and an account's number comes across where Money kept it
+readable (the import says how many were scrambled, so you can type them in). Closed accounts come
 across too, closed, with their history; switch on **Show inactive** on
 Accounts to see them.
 
 A large file can take several minutes. The import runs in the background with
-a progress bar, and a second import cannot start while one is running. If you
-need to clear everything and import again, use **Start again** under **Backup &
-Restore → Restore** (My Account and System Admin link to it). It takes a
-complete backup first, which you will find under **Backup & Restore →
-Snapshots**.
+a progress bar, and a second import cannot start while one is running.
+
+**When it finishes, each cash account is checked against Money at every
+year-end.** For an account that differs, the result names the first year its
+balance parts company with Money's, with both balances and that year's
+entries, and a link opens those entries, so you go straight to what is wrong.
+
+If you need to clear everything and import again, use **Start again** under
+**Backup & Restore → Restore** (My Account and System Admin link to it). Tick
+**Keep my categories, payees, rules and account settings** first if you want
+to keep them: only your accounts, transactions, investments and plans are
+cleared, and the next import starts each account from the settings it had.
+Start again takes a complete backup first, which you will find under **Backup
+& Restore → Snapshots**, and shows which step it is on.
 
 ## 3. Accounts and transactions
 
@@ -139,7 +163,9 @@ sections**. Open an account to see:
   your statement and WealthHorizon disagree, look for the row where the two
   balances part company.
 - **Holdings**, for investment accounts: what you hold, its price, value, cost
-  and gain or loss.
+  and gain or loss. Beside the tabs, an investment account names its cash
+  account: each buy takes its money from there, and each sale or dividend pays
+  into it. Choose **Cash** to see that register.
 
 From an account you can **Add**, **Edit** and **Split** transactions, and move
 money between accounts. Checking, savings and card registers read as Money
@@ -148,6 +174,18 @@ does, with **Num** after the date and money out and in as **Payment** and
 Recurring or the Month-end plan) you delete can be brought back from
 **Accounts → ⋯ → Recently deleted**. A split keeps its total fixed and counts down what is
 left to allocate, so you cannot save one that does not add up.
+
+**Categories** shows the whole list on one screen, as Money does: Expense,
+then Income, A–Z, each subcategory under its parent, with its Category Group,
+tax line and number of transactions. Choose one to rename it, set it to
+income or expense, or change its group, beside the list; **New**, **Move**,
+**Merge into** and **Delete** work from the same screen. When you type a new
+category, here or in a transaction, WealthHorizon tells you if you already
+have one like it, and **Tidy up** lists likely duplicates to merge.
+
+Lists delete by ticking: tick one or many entries (in an account's register,
+choose **Select** first; the box in the heading ticks them all), then choose
+**Delete** once above the list.
 
 To add statements after the first import, use **Import** with a file from your
 bank. Common formats work, including OFX, QFX, QIF, CSV and PDF card
@@ -324,7 +362,9 @@ time.
 ## 11. Your licence
 
 - You activate your key once, under **System Admin → Licence**. The key works
-  on one machine at a time.
+  on one machine at a time. If a key is refused, the Licence card says why in
+  plain English (for example, that it is already in use on another
+  installation and how to release it there) and what to do.
 - WealthHorizon checks the key with the licensing service from time to time.
   If your server is offline for a while, it carries on working for a grace
   period before it needs to check in again.
@@ -356,6 +396,12 @@ time.
   needing to ask you questions. It never includes an account name, a figure or
   your licence key. **My reports**, underneath, shows where each of your
   reports has got to.
+- After your first import that works, and when your first forecast has
+  loaded on the Planner, the app asks once how it went. It sends the build and
+  the page, and none of your figures; **Not now** stops it asking on that
+  device.
+- **About WealthHorizon** shows your build number, with a button to copy it
+  when you write to me.
 - **What's new** in the app lists the changes in your build, and WealthHorizon
   tells you when a newer build is out.
 - **Privacy & connections**, under Tools, lists every connection WealthHorizon
