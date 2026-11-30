@@ -42,7 +42,7 @@ WealthHorizon store. You do not need Docker.
    administrator.
 6. Enter your licence key: WealthHorizon asks for it straight after you
    register. Paste it in and click **Activate**. (If you chose "I'll do this
-   later", it is under **System Admin → Licence → Activate on this machine**.)
+   later", it is under **System Admin → Licence & storage → Activate on this machine**.)
 
 WealthHorizon runs quietly in the background as a Windows service and starts
 with your PC.
@@ -104,7 +104,7 @@ your network, your firewall or reaching your server from outside your home.
 
 5. Enter your licence key: WealthHorizon asks for it straight after you
    register. Paste it in and click **Activate**. (If you chose "I'll do this
-   later", it is under **System Admin → Licence → Activate on this machine**.) The machine needs an internet connection the first time, so the
+   later", it is under **System Admin → Licence & storage → Activate on this machine**.) The machine needs an internet connection the first time, so the
    key can be checked. Until a key is active you can sign in and look around,
    but you cannot add or change anything. Whatever happens to the licence
    later, you can always read and export your data.
@@ -143,11 +143,12 @@ the command line. You need:
 1. Open **Container Station → Applications → Create**.
 2. Name the application `wealthhorizon`.
 3. Paste your edited file into the YAML box.
-4. Change the three `./data/` paths to a folder on a share, so your data is
+4. Change the four `./data/` paths to a folder on a share, so your data is
    easy to find and back up. For example:
    - `./data/pgdata` becomes `/share/Container/wealthhorizon/pgdata`
    - `./data/documents` becomes `/share/Container/wealthhorizon/documents`
    - `./data/backups` becomes `/share/Container/wealthhorizon/backups`
+   - `./data/logs` becomes `/share/Container/wealthhorizon/logs`
 5. Click **Validate**, then **Create**.
 
 ### 2b. On a Synology (Container Manager)
@@ -173,7 +174,7 @@ the command line. You need:
    administrator.
 4. Enter your licence key: WealthHorizon asks for it straight after you
    register. Paste it in and click **Activate**. (If you chose "I'll do this
-   later", it is under **System Admin → Licence → Activate on this machine**.)
+   later", it is under **System Admin → Licence & storage → Activate on this machine**.)
 
 **To update:** make a backup in the app first. Then, in Container Station or
 Container Manager, pull the latest `wealthhorizonls-backend` and
@@ -192,6 +193,7 @@ Everything is kept in the `data` folder next to `docker-compose.yml`:
 | `data/pgdata` | The database |
 | `data/documents` | Files you attach to accounts and transactions |
 | `data/backups` | Backups, if you set the backup folder in the app to `/backups` |
+| `data/logs` | WealthHorizon's log, one file a day (kept 30 days unless you change it) |
 
 Copy your backups somewhere other than the machine WealthHorizon runs on. A
 backup that sits on the same disk as the database will not help if that disk

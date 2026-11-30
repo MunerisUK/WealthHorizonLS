@@ -59,9 +59,10 @@ Finding your way around:
   access**, **Tools** and **System**. It starts across the top; to
   move it, use the four-arrow **Navigation position** button beside your name
   and choose left, right, top or bottom. The **WealthHorizon logo** takes you
-  back to your home page from anywhere. **Ask Alfred**, **Help** and **Quick
-  Access** are at the top too: beside the logo on a phone, in the bar on a
-  computer.
+  back to your home page from anywhere. **Help** is in the top bar. On a
+  computer, **Ask Alfred** and **Quick Access** float at the bottom right, and
+  every page leaves room at the bottom so nothing sits under them; on a phone
+  all three are at the top beside the logo.
 - There are three looks: **Light**, **Dark** and **Blue mode**.
 - **Compact** row spacing is the starting point in every theme: with a mouse,
   each account and transaction is on one line, as in Money. On a phone, an
@@ -359,6 +360,12 @@ to a folder**:
 
 A backup on the same disk as the database will not help if that disk fails.
 
+The database does not shrink when you clear data, for example after **Start
+again**: it keeps the space for reuse, and Start again stores a complete
+backup first. **System Admin → Licence & storage → Where your data is** says
+how much of the size is backups, and **Give the space back** compacts the
+database and shows the size before and after.
+
 **Download my data**, under **People & access → Account Access**, gives you a
 file of everything WealthHorizon holds about you and your household at any
 time.
@@ -388,10 +395,12 @@ time.
 ## 12. Help and feedback
 
 - **Help**, in the top bar, explains the page you are on.
-- **Ask Alfred**, the chat button beside Help at the top, answers
-  questions about your own money in plain words: what you spent on
-  subscriptions this month, which bills are due, how your net worth has
-  changed, how your investments have done. It works with AI switched off; if
+- **Ask Alfred**, the chat button (bottom right on a computer, at the top on
+  a phone), answers questions about your own money in plain words: what you
+  spent on subscriptions this month, which bills are due, how your net worth
+  has changed, how your investments have done. Ask it why a figure on the page
+  is what it is, and it shows you the working; on a page with figures it
+  offers **Why is a figure on this page what it is?** to start. It works with AI switched off; if
   you switch it on under **AI Assistance**, your AI model is sent only your
   question, never your figures.
 - **Feedback**, the speech-bubble button beside Help, sends me a bug report or
@@ -404,6 +413,14 @@ time.
   loaded on the Planner, the app asks once how it went. It sends the build and
   the page, and none of your figures; **Not now** stops it asking on that
   device.
+- **Log files.** WealthHorizon writes one log file a day of what it did:
+  start-up, each change and each failure, imports and Start again step by
+  step, and licence checks. It never holds a figure, a name, a password or a
+  key. When something has gone wrong, go to **System Admin → Settings → Log
+  files**, press **Download the last 3 days** and attach the file when you
+  write to me. Files are kept for 30 days unless you change it there (1 to
+  365). On Windows they are in `C:\ProgramData\WealthHorizon\logs`; with
+  Docker, in `data/logs` next to your `docker-compose.yml`.
 - **About WealthHorizon** shows your build number, with a button to copy it
   when you write to me.
 - **What's new** in the app lists the changes in your build, and WealthHorizon

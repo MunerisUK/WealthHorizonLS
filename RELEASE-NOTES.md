@@ -20,6 +20,90 @@ Back up before every update.
 
 ---
 
+## B1538
+
+*30 November 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1538.exe` on the
+  [B1538 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1538).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1538`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+- **Docker, log files:** to keep WealthHorizon's log files on disk, add
+  `WH_LOG_DIR: /data/logs` under the `api` service's `environment` and
+  `- ./data/logs:/data/logs` under its `volumes`, as in the latest
+  [docker-compose.yml](docker-compose.yml). Without them the log goes only to
+  `docker compose logs api`.
+
+Fixed:
+
+- **Tabs use the whole width of the page.** On an iPad, System Administration
+  put Backup and Audit log under **More** with room to spare, and the Tax page
+  did the same with several of its tabs. The tabs now run across the full
+  width under the title, so all seven System Administration tabs show, and
+  **More** holds only tabs that really do not fit.
+- **The database size makes sense after Start again, and you can give the
+  space back.** Clearing your household left System Admin saying the database
+  was as big as ever, because the database keeps the space cleared data used,
+  for reuse, and Start again stores a complete backup first. **Where your data
+  is** now says how much of the size is backups and why it doesn't shrink, and
+  **Give the space back** compacts the database and shows the size before and
+  after.
+- **"License" in a US household on System Admin.** The License & storage tab
+  and the license card used the UK spelling.
+- **Tax-related categories fit a phone.** The table kept its four columns on a
+  phone, so category names broke every few letters down the edge of the
+  screen. Each category is now a card: its name on one line, then its
+  settings, labelled. The category list above it leaves Category Group and
+  Transactions to the details on a phone.
+- **Readable on a phone, everywhere.** On an iPhone the Month-end plan's
+  entries came out a letter or two to a line. Each entry is now a short card:
+  the name and amount, then the date, kind and account. A check of every page
+  at phone width found the same squeeze on sixteen more, and all are fixed: -
+  Cash Flow's account names now have a line of their own. - Wide tables keep
+  their columns and scroll sideways inside their box, instead of squeezing
+  every word: Alerts, category rules, the Month-end plan's account totals, My
+  Book and the compliance pages. - Buttons such as **Add a renewal** and **Add
+  person** no longer break their words onto separate lines. - Logo statuses on
+  Connections have room to read.
+
+Added or enhanced:
+
+- **Ask Alfred and Quick Access float again on a computer.** They are back at
+  the bottom right, which leaves the top bar more room for the menus. Each
+  page now leaves space at the bottom, so its last rows scroll clear of the
+  buttons instead of sitting under them. Help stays in the bar. On a phone all
+  three stay at the top beside the logo.
+- **WealthHorizon keeps a log, and you can send it.** One file a day records
+  what WealthHorizon did: start-up, each change and each failure, imports and
+  Start again step by step, and licence checks. Nothing in it is a figure, a
+  name, a password or a key. Files are kept for 30 days unless you change it
+  under System Admin → Settings → **Log files** (from 1 to 365), and
+  **Download the last 3 days** saves them as one file to send when something
+  has gone wrong. On Windows they're in C:\ProgramData\WealthHorizon\logs,
+  which replaces the api.log that grew for ever; on Docker in data/logs.
+- **One Ask instead of two.** Ask why and Ask Alfred are now one box,
+  Alfred's. A question asking why a figure on the page is what it is, or how
+  it is worked out, is answered from WealthHorizon's own working, with **Which
+  figure do you mean?** and **Show the breakdown** as before. Anything else,
+  such as spending, bills, net worth or investments, is answered as before. On
+  a page with figures, Alfred offers **Why is a figure on this page what it
+  is?** to start. The separate ✦ button has gone from the top bar. **Ask why**
+  in Help now opens Alfred.
+- **Payee logos come by themselves.** When a payee's name is a brand
+  WealthHorizon knows (TESCO STORE 2668 is tesco.com), the payee is given its
+  website as it is added, by an import, a new transaction or a Money file, and
+  its logo is fetched a few seconds later. You no longer press **Save** on
+  every row. Payees you already had are done when you open **Payees** and
+  overnight. A name it does not recognise gets nothing, so no wrong logo is
+  invented. A website you type is never replaced. Clear one and it is not
+  guessed again. **Refresh logos** (it was **Fetch logos**) does it all again
+  now, for your household only. Netflix and Disney+ are now among the brands
+  it knows. A row with a logo in the register is no taller than one without,
+  in Compact as in Comfortable.
+
+---
+
 ## B1524
 
 *29 November 2026*
