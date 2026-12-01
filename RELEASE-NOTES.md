@@ -20,6 +20,196 @@ Back up before every update.
 
 ---
 
+## B1590
+
+*1 December 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1590.exe` on the
+  [B1590 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1590).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1590`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **Signing out after a while without use now works, on every device.** The
+  **Auto-lock after inactivity** setting was saved but nothing acted on it, so
+  a phone left unlocked stayed signed in for up to thirty days. WealthHorizon
+  now signs out after that many minutes without use. If you haven't chosen a
+  time, your administrator's maximum applies (30 minutes unless changed). A
+  phone or tablet left unused signs out the moment it's picked up again.
+  Reopening the app after the time has passed asks you to sign in first. A
+  minute before, **Still there?** offers **Stay signed in**. Working in one
+  tab keeps your other tabs signed in, and signing out of one signs out all of
+  them. The sign-in page says why you were signed out.
+- **A session left unused is ended on the server too.** Until now, if your
+  sign-in was copied off a device, the copy kept working for up to thirty
+  days. The server now ends a session that has not been used for longer than
+  your auto-lock time, so a copy stops working within minutes. While you are
+  using WealthHorizon it tells the server so, about once a minute, and your
+  session stays open. If the server has ended it, the sign-in page says you
+  were signed out after that many minutes without use.
+- **Automatic savings interest no longer misses a day.** Each month's interest
+  left out the day the previous month's interest was added, so it came out
+  about 3% short. Every day now counts.
+- **Bank logos come from the right country.** WealthHorizon recognises the
+  firm an account is with from the account's name. In a US household,
+  "Fidelity Savings" showed Fidelity UK's logo, and JP Morgan and Schwab
+  accounts showed none, because the list writes "JPMorgan Chase" and "Charles
+  Schwab". The account's own jurisdiction, or else the household's country of
+  residence, now decides which country's firms it can be, so a firm from
+  another country is never used. The big firms are also known by the names
+  people use: Fidelity, Schwab, JP Morgan, Chase, Merrill, E*Trade, Amex and
+  others. The same applies when you type a firm's name for a new account.
+- **Index comparisons have the full daily history.** Comparing a holding with
+  the S&P 500, FTSE 100, FTSE All-World or AJ Bell Cautious drew the index
+  from one figure a year that stopped at the start of 2026. Each index now has
+  every daily close (the S&P 500 back to 1988, the others for at least nine
+  years), adds each new day automatically, and keeps it all. AJ Bell Cautious
+  is now the fund itself, no longer an approximation.
+- **Portfolio Manager shows every column side by side.** Beside the charts,
+  the columns after Income ran off the edge of the table. A holding's name now
+  wraps onto two or three lines, between whole words and never inside one, so
+  the columns fit. Where even that is not enough room, such as many columns on
+  a laptop screen, the charts move above the table instead.
+- **Monte Carlo now agrees with My forecast for a plan with no target
+  spending.** Such a plan was simulated by an older, simpler model of its own,
+  so its typical case could be well above or well below the forecast shown
+  beside it (about £28.6m against £36.9m on one plan, £22.2m against £17.3m on
+  another). It now runs your plan's own forecast many times, with each year's
+  returns drawn at random, as a plan with a target already did. The typical
+  case now sits close to My forecast (a little below it, since a run of bad
+  years costs more than a run of good years earns). There is still no chance
+  of success without a target, only the range of wealth. This shows on Risk
+  Pyramid → Risk and return and on Planner → What if… → Check my chances.
+- **System Administration settings line up.** Fields side by side, such as
+  Auto-lock maximum and Remember computers, now start level even when one
+  label runs to two lines, with their notes underneath level too. The page is
+  no taller than before.
+- **Portfolio Manager no longer splits words.** When the table was squeezed,
+  the total's label could be drawn as "Total portfoli / o value", and a long
+  symbol could be cut in two. Every cell now keeps its words whole, and each
+  total's label sits across the Symbol and Name columns so it has room.
+- **Sign out shows in Blue Classic.** The sign-out button at the top right was
+  drawn in black on the blue bar, so it could not be seen. It now matches the
+  help and feedback buttons beside it, in every look.
+- **"Forgot password?" is a link again on the sign-in page.** In Blue Classic
+  it showed as a small boxed button pressed against **Sign in**.
+- **The "Remember computers" setting says how it works.** A computer is
+  remembered only when **This is a private computer** is ticked at the code
+  step at sign-in; the setting is how many days that lasts. The hint now says
+  so, because on its own the setting remembers nothing.
+- **Signing in and stored secrets are better protected.** The "Remember this
+  computer" cookie now holds only an encrypted key that the page's own scripts
+  cannot read, and nothing kept in the database could be used to forge one; it
+  is opened only at sign-in. Backups, saved broker credentials and
+  bank-connection tokens now refuse to open unless their full-length security
+  check matches, which closes a way to tamper with them. A library the pages
+  use was updated for two security advisories. You don't need to do anything.
+
+Added or enhanced:
+
+- **Mortgage and loan interest added for you.** Edit account on a mortgage or
+  a loan now has a Loan section: the loan amount, the term left in months, any
+  balloon payment, and the interest rate (with when a fixed rate ends and what
+  it becomes). Tick **Add the interest charged automatically**, choose how
+  often (every month, 3 months, 6 months or once a year) and on which day, and
+  the interest is entered for you, worked out day by day on what you owe.
+  Record your payments as usual and the balance owed stays right. Savings
+  accounts can now choose how often too.
+- **A price chart opens where you can see it.** On Prices, the chart button on
+  a row now opens the price history in a pop-up sized to your phone, tablet or
+  computer, instead of far below the table where you had to scroll to find it.
+  Close it with the cross, **Close**, Escape, or a tap outside. On a phone the
+  prices down the side of the chart are no longer cut off.
+- **Portfolio Manager: every holding on one page.** Portfolio → Portfolio
+  Manager lays out your investments as Microsoft Money's Portfolio Manager
+  does. Each account is a heading, with its holdings beneath, its cash and its
+  total, and the whole portfolio's total is at the foot. The columns are
+  Money's: symbol, last price and the day's change, quantity, cost basis,
+  income, market value, price appreciation and total return. Memos and notes
+  are behind an ⓘ rather than beside the figures, including the "-- NOTE --"
+  investments Money users keep as account notes. You choose the columns, and
+  you can group by account, investment, tax treatment or owner. Add or leave
+  out any account, and switch on **Include bank accounts** to add your current
+  and savings accounts, which Money leaves out. Click a holding to open its
+  account.
+- **Portfolio Manager has charts beside the numbers.** Choose **Numbers**,
+  **Visual** or **Side by side**. The charts follow the accounts and grouping
+  in the table: total, cost, gain and a year's income; value, money put in and
+  investment gain over any range, so a deposit is never shown as a return;
+  where the money is, by account; the best and worst holdings, cost against
+  value; and income month by month against the year before. Click a holding or
+  an account to turn the chart to it. A **Performance** column shows each
+  holding's last six months of prices. **Since records begin** gives your
+  lifetime figures, but only once every account shown agrees with Money's
+  year-ends and your bank. Until then it names the accounts that don't, rather
+  than show figures that would be wrong.
+- **Instruments come with their price history.** A share or fund priced
+  automatically now has its daily prices for up to the last twenty years
+  fetched by itself, so comparing something you bought this year with the S&P
+  500 over five years draws both lines over the whole five years. It happens
+  in the background soon after an instrument is added, or straight away when
+  you first open its chart, and keeps itself up to date. Only days with no
+  price are filled: a price you typed is never replaced. Pages that value your
+  holdings over time also load faster.
+- **Remember this computer.** When you sign in with your authenticator code,
+  tick **This is a private computer: don't ask for the code here for 30
+  days**. That computer then asks for your password but not the code, and
+  fills in your email, for 30 days. **My Account → Security** lists your
+  remembered computers, with **Forget** and **Forget all**. Changing your
+  password, **Sign out everywhere**, or switching two-factor off or on again
+  forgets them all. A System Administrator sets how long, from 0 to 90 days,
+  where 0 asks for the code at every sign-in.
+- **Auto-lock up to 60 minutes.** Choose up to 60 minutes without use before
+  WealthHorizon signs you out, under **My Account → Security**. If you don't
+  choose, it stays at 30. A System Administrator's maximum is now 1 to 60
+  minutes, 60 unless set.
+- **Transactions, realised gains and analysis on Stocks & Shares.** Three new
+  buttons on the Stocks & Shares page open pop-ups: **Transactions** (every
+  trade, all, closed or still open, with what each cost or realised),
+  **Realised** (what selling has made, by year, month or day, and by holding)
+  and **Analysis** (the portfolio's figures, and every holding ranked by gain,
+  gain %, day gain or day gain %). They fit a phone, a tablet or a computer.
+- **Dismiss several items on Needs attention at once.** Each item now has a
+  tick box, with **Select all** at the top of the list and one **Dismiss N
+  selected** button, instead of one tap per item. Under **Dismissed**, the
+  same tick boxes put several back at once with **Restore N selected**.
+- **Stocks & Shares has an Accounts pick list.** Beside **Transactions** at
+  the top of the page, as on Portfolio Manager: every investment account,
+  ticked if it is on the page, with **Show all** and **Show none**. It
+  replaces the "Kept off this list" panel, and also offers an empty pension,
+  which that panel never listed.
+- **Pop-ups use smaller, matching text.** Every pop-up now has the same title
+  size, and its figures are a little smaller and the same everywhere: Stocks &
+  Shares' Transactions, Realised and Analysis, the price chart, Balance
+  account and the import wizards. A figure with its percentage, such as a day
+  gain, no longer splits across two lines in the middle of a number.
+- **Portfolio Manager: lay it out your way, and save it.** **Customise view…**
+  works like Money's Customize View, with tabs for Accounts, Columns,
+  Grouping, Sorting and Security type. Add, remove and reorder columns, see
+  what each column means, and set decimal places. New columns include yield, %
+  of portfolio, average cost, 52-week high and low, sector and security type.
+  Sort by any column, show only some kinds of investment, or group by security
+  type. **Save as…** keeps a layout under its own name, and **View** switches
+  between your saved layouts and Standard. Your views are yours alone and are
+  the same on any computer you sign in on.
+- **Portfolio Quick View (was Stocks & Shares) takes bank accounts.** The page
+  is renamed **Portfolio Quick View**. Its **Accounts** list now offers your
+  current and savings accounts after the investment accounts. A bank account
+  you tick shows its balance, counted in the portfolio's total and cash but
+  not in the gain. Its form has the same **Show on Portfolio Quick View**
+  switch, off unless you turn it on, and Portfolio Manager starts from the
+  same choice.
+- **Sign-in code by email.** At the code step you can tick **Email the code to
+  my registered address instead** when your authenticator app isn't to hand. A
+  six-digit code goes to the address on your account; it lasts 10 minutes and
+  works once. Administrators can switch this off under System Administration →
+  Settings → **Allow sign-in codes by email**. It needs outbound email to be
+  set up.
+
+---
+
 ## B1538
 
 *30 November 2026*
