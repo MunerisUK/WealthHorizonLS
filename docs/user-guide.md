@@ -51,6 +51,19 @@ the [README](../README.md). Using it away from home is covered in
    **Enable**. It asks for a code from an authenticator app when you sign in.
    Your finances deserve it.
 
+   - On a computer only you use, tick **This is a private computer** at the
+     code step: that computer then asks for your password but not the code
+     for 30 days (your administrator sets how long, from 0 to 90). **My
+     Account → Security** lists remembered computers, with **Forget** and
+     **Forget all**; changing your password, **Sign out everywhere**, or
+     switching two-factor off or on again forgets them all.
+   - Authenticator app not to hand? Tick **Email the code to my registered
+     address instead**: a code that lasts 10 minutes and works once goes to
+     your email (if your administrator allows it and email is set up).
+   - WealthHorizon signs you out after a while without use, on every device
+     (choose up to 60 minutes under **My Account → Security**; 30 unless you
+     choose).
+
 Finding your way around:
 
 - The menu groups the pages by what you do: **Overview** (where you stand),
