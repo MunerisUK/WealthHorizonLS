@@ -154,6 +154,14 @@ readable (the import says how many were scrambled, so you can type them in). Clo
 across too, closed, with their history; switch on **Show inactive** on
 Accounts to see them.
 
+**What didn't come across.** Each `.mny` file you read makes an **import
+report** you can save and send on: what came in, what was left out and why,
+and every Money table and field in your file that the import doesn't read
+yet, with how many records hold something there. It lists names of fields
+and counts only, never amounts, names or memos. Choose **Download import
+report** on the review screen or when the import is done; the first step of
+Import lists your last few reports to download again.
+
 A large file can take several minutes. The import runs in the background with
 a progress bar, and a second import cannot start while one is running.
 
@@ -212,6 +220,29 @@ row is one side of a transfer whose other side is already in another account,
 the import asks whether to link the two as one transfer, keep them apart or
 skip the row; nothing is linked without your yes. A Money file that holds both
 sides of a transfer brings them in as one transfer.
+
+**Your investments on one page.** **Portfolio → Portfolio Manager** shows
+every holding as Money's Portfolio Manager does: each account a heading, its
+holdings beneath, its cash and its total. **Customise view…** chooses the
+accounts, the columns (Money's, and more from your trades and prices, such as
+total return over a week to three years), the grouping and the sort, and you
+can save the layout under a name. **Portfolio Quick View** is the shorter
+summary, and can include your bank accounts.
+
+**Watch accounts**, as in Money: an investment account with nothing in it
+can be made a watch account with the **Watch account** switch in its
+settings. It follows investments without holding any, and is marked with
+binoculars. On Portfolio Manager each investment it watches shows its price,
+change, returns and your memo, with no quantity or value, and it adds nothing
+to any total. Add one with **Watch an investment**; the ✕ on a row stops
+watching it.
+
+**Checking an investment account's cash.** On an investment account with a
+cash side, **⋯ → Check the cash side of trades** lists trades and dividends
+whose cash entry is missing or wrong and puts right the ones you tick.
+**Reconcile cash** compares the cash balance your provider reports with
+WealthHorizon's and helps you find the difference; each investment account
+shows whether it is reconciled beside its balance.
 
 If you hold shares with **Trading 212**, you can connect it with an API key
 and your holdings are fetched for you. Create the key **read-only** in the
