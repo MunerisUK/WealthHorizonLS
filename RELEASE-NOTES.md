@@ -20,6 +20,244 @@ Back up before every update.
 
 ---
 
+## B1635
+
+*2 December 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1635.exe` on the
+  [B1635 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1635).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1635`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **A couple's pensions now start at each person's own age.** In a plan with a
+  spending target, a partner's pension was timed by the other person's age. If
+  one of you is younger, their tax-free lump sum came and their contributions
+  stopped years early. Each pension now goes by its owner's age.
+- **Invitation links survive signing in.** Opening a household invitation
+  while signed out, then signing in, used to drop you on the home page and
+  lose the invitation. You now land back on it.
+- **Printed suitability letters are whole.** Printing a suitability report
+  printed only the part of the letter visible in its scrolling box on screen.
+  The whole letter now prints, over as many A4 pages as it takes.
+- **An investment account's cash is counted with it everywhere.** Where an
+  account's cash register came in from Money as a different kind of account,
+  or pointed back at the wrong account, the account's own page added the cash
+  to its holdings but the Accounts list showed the cash as a separate row and
+  the account at its holdings alone. The Accounts list, Portfolio Quick View
+  and Portfolio Manager now take the account's cash side from the same link
+  its own page uses, so the account shows the same value on every page.
+- **Portfolio Quick View: Portfolio, Cash, Realised and Total return now add
+  up.** An investment account whose purchases were imported without the money
+  that went in to pay for them showed a large negative Cash, and so a negative
+  Portfolio, although the Accounts list valued it correctly. Cash now follows
+  the Accounts list's rule — the cash side's balance, and the account's own
+  only where it is money left over — so Portfolio matches the Accounts list.
+  Realised counted shares that left by transfer as sold (a loss of their whole
+  cost) and shares that came in with no recorded cost as all profit when sold;
+  only sales count now, and a sale of shares whose cost was never recorded is
+  left out and noted under Realised. The Total return percentage is now on the
+  money put in (the cost of what you hold and of what you sold), not on the
+  cost of what you still hold, which read several hundred per cent on an
+  account that had sold most of its holdings.
+- **Unrealised gain no longer counts shares with no recorded cost as profit.**
+  Shares that came in with no cost recorded (a transfer in, or shares added
+  with no amount) were counted as costing nothing, so their whole value showed
+  as gain. The gain is now measured on the shares whose cost is known; the
+  value of the rest is still in the account's value and is shown beside the
+  gain as left out. A holding with no cost recorded at all shows no cost and
+  no gain. This applies on the account's holdings, Portfolio Quick View and
+  Portfolio Manager's best and worst performers.
+- **A trade's blank price is worked out.** The edit window says to enter any
+  three of quantity, price, commission and total, and the fourth balances —
+  but it always worked out a fixed field, so a trade with a quantity and total
+  and no price kept a blank price, and typing the total changed the quantity
+  instead. The field left blank is now the one filled in, including when the
+  trade is opened.
+- **A broker file's interest, deposits and withdrawals land on the cash
+  side.** Importing a file (a Trading 212 export, for example) into an
+  investment account with a cash side put its "Interest on cash", deposits and
+  withdrawals in the investment register, where the account never counts them,
+  so that money was missing. They now go on the cash side, as entering one by
+  hand does, and importing the same file again still finds them. Ones already
+  in the investment register are listed by **Check the cash side of trades**,
+  grouped by kind, and fixing moves them across.
+- **The cash side of a trade goes the right way, and says what it was.** On an
+  investment account with a cash side (dividends, other income and returns of
+  capital are paid into the cash side the same way): - A trade imported from a
+  file (a Trading 212 export, for example) now takes its money out of, or pays
+  it into, the cash side. Before, imported trades posted nothing there, so the
+  cash side read too high. - Naming the cash side under **Other side of this
+  entry** on a buy paid the money **in** rather than out, and on an existing
+  trade copied a dollar figure into a sterling cash account as pounds. It now
+  takes the money out for a buy and pays it in for a sale, in the cash
+  account's own currency. - Naming any account on an existing entry now
+  converts it into that account's currency. - The cash entry says what the
+  trade was, for example "Buy: Example Co EXA 450 @ $88.75 @ 1.31152983 £:$
+  Total £30,496.76", instead of a blank beside "Withdrawal" — including cash
+  entries posted before this change.
+- **Trading 212 exports import again.** Trading 212 now heads its date column
+  "Time (UTC)", which the importer did not recognise, so every row of a
+  current export failed with "missing date". Both headings are read. A dollar
+  trade on a day an exchange rate was already held also failed to import; it
+  now imports and the day's rate is left as it was. A dividend's exchange
+  rate, which Trading 212 writes the other way up (pounds per dollar), is
+  stored the same way round as a trade's (dollars per pound).
+- **A sterling account keeps every transaction in pounds.** A US share bought
+  in a sterling ISA was recorded in dollars, so the register mixed currencies
+  and its running balance meant nothing. It is now recorded as the pounds that
+  left the account, with the dollar price and exchange rate kept beside it;
+  the edit window works out the pounds from the dollar price and rate (or the
+  other way round). Trades already stored in dollars are listed by **Check the
+  cash side of trades** and fixing restates them in pounds.
+- **Correcting a trade corrects its cash entry.** Editing a trade's total,
+  date, exchange rate, or changing a buy to a sale updated the trade and its
+  holding but left its cash entry with the old figure, so the cash side no
+  longer agreed. The cash entry now follows the trade; words you wrote on it
+  yourself are kept. Changing only a trade's exchange rate now re-prices what
+  it cost in pounds, too.
+
+Added or enhanced:
+
+- **Your forecast by age.** In the Advanced Planner, **My forecast** has a new
+  **By age** chart. It shows net assets across your whole plan by age, with
+  your income and spending each year underneath. Years where spending can't be
+  met are marked in red. Click a year to jump to it in the table. Advisers see
+  it on a client's plan too.
+- **Levers on your forecast.** Under the forecast chart, move **Pensions start
+  at**, **Target spending**, **Growth** or **Inflation** and the forecast
+  updates straight away, without saving anything. On the chart by age, your
+  saved plan shows as a faint dashed line beside it. **Reset** puts the plan
+  back; **Keep as scenario** saves the change on the What if… tab.
+- **A smaller account heading.** On an account's page, the account name and
+  its balance are now 80% of their old size, in every look.
+- **More levers: retiring, state pension and extra spending.** Under the
+  forecast, each person now has **retires at**, which starts their pensions
+  and stops their salary the year before. Each also has **state pension
+  from**: put off, a UK state pension is raised by 1% for every nine weeks.
+  **Add extra spending** adds an amount a year between two ages, or just once
+  (a new car, help for the children), on top of your target. Like the other
+  levers, nothing is saved until you keep it as a scenario.
+- **A market crash on the forecast.** Under the forecast, pick a 20%, 30% or
+  40% fall in your investments, ISAs and pensions at an age (your retirement
+  age to start with). Set how many years they take to recover, or none. A line
+  under the chart then shows the plan as you have it and with the crash, side
+  by side: the first year your spending would fall short, or, without a
+  spending target, what is left at the end. Cash and property do not fall.
+- **Advisers model on your numbers without changing them.** On a client's
+  Advanced Planner, an adviser can now move the levers on the client's own
+  plan. They can keep the result as a private working scenario, and choose
+  which ones to propose to the client. Clients are asked before accepting a
+  proposal: it adds a scenario to their plans and never changes their own
+  figures.
+- **Scenarios that change a pension or an income.** An adviser's scenario can
+  now change one of your pensions: its contributions, the age it is taken,
+  growth or tax-free cash. It can also change an income (its amount, its years
+  or its yearly rise, or stop it altogether) or a final salary pension's
+  amount and start age. These changes only apply while that scenario runs.
+  Your own pension and income records are never changed.
+- **Client files for advisers.** An adviser can open a client file for a
+  prospect, or a client who never signs in: press **New client file** by the
+  client switcher and name the household. Inside it they get the household's
+  own pages, so they can enter its people, pensions, income and spending,
+  import what the client sends, and plan in the Advanced Planner. The file
+  sits in their book and on the Client Roadmap like any client.
+- **Take over the plan your adviser prepared.** An adviser can invite the
+  client of a file they prepared to take it over. The client opens the link
+  signed in with the invited address, picks which person they are, and the
+  file becomes their household, with everything already entered.
+- **A cash-flow pack in the suitability report.** For a client who shares
+  their planning, an adviser can attach a cash-flow pack to a suitability
+  report. It is taken from one of the client's plans, as it is or with a
+  scenario, and frozen into the report: the plan cited by id and version, what
+  the scenario changes, the chart by age, the outcomes year by year, the
+  assumptions with where each came from, and the risk profile. The letter
+  cites it, and it prints on A4 with the letter.
+- **More of Money's columns in Portfolio Manager.** From your trades and
+  prices you can now add **Close**, **Exchange rate**, **Purchases**,
+  **Sales**, **Reinvestments**, **Commissions**, **Realised gains**, **Last
+  transaction date**, **Total return** over 1 week, 4 weeks, 3 months, YTD, 1
+  year and 3 years, **Total annualised return**, **Risk category**, and
+  **Maturity date**, **Expiration date** and **Strike price** where an
+  investment has them. Group totals add up the money columns. **Find a
+  column** narrows the list in Customise view, and each group's **Total** is
+  indented, as in Money.
+- **Portfolio Quick View on a phone: four figures an account.** Each account
+  in the Accounts list now shows its Value, Cost, Day gain and Total gain,
+  each gain with its percentage (a bank account shows its balance), instead of
+  seven figures stacked down the screen. Tap the account for everything else.
+- **A report of what didn't come across from Money.** Reading a .mny file now
+  makes an import report you can save and send on: what came in, what was left
+  out and why, and every Money table and field in your file that the import
+  doesn't read yet, with how many records hold something there. It lists field
+  names and counts only, never amounts, names or memos. **Download import
+  report** is on the review list and the finished screen, and the first step
+  of Import lists your last few reports.
+- **Check the cash side of trades.** On an investment account with a cash
+  side, **⋯ → Check the cash side of trades** lists every trade or dividend
+  whose cash entry is missing, the wrong way round, the wrong amount, or
+  counted beside the trade as well, with what it shows and what it should
+  show, and puts right the ones you tick — a wrong entry is replaced, the
+  trade itself kept. Trades that look entered twice are listed separately,
+  unticked, for you to delete the copy that is wrong first.
+- **Watch accounts, as in Money.** An investment account with nothing in it
+  can be made a watch account: switch on **Watch account** in its settings. It
+  follows investments without holding any. On Portfolio Manager it is marked
+  with binoculars, and each investment it watches shows its price, change,
+  returns and your memo, with no quantity or value. It adds nothing to any
+  total and is never on Portfolio Quick View. Add investments with **Watch an
+  investment**; the ✕ on a row stops watching one.
+- **Reconcile an investment account's cash against your provider.** Enter the
+  cash balance your provider reports (Trading 212, for example) and the date,
+  and WealthHorizon shows the cash it worked out, the difference, and what the
+  cash is made of. It looks for what explains a difference: trades with no or
+  the wrong cash entry, entries held twice, a hand-typed withdrawal repeating
+  a trade, withdrawals with no source, missing days of interest, prices that
+  disagree with their totals, and an opening that differs. Each is marked
+  confirmed or suspected, with its effect on cash and what to do. It never
+  changes your balance to make the figures agree, and it will not call an
+  account reconciled until its starting point is verified. Open it from an
+  investment account's **⋯ → Reconcile cash**.
+- **An integrity status beside every investment account's balance.** It reads
+  Reconciled, Attention required, Out of balance or Not verified, and opens
+  the reconciliation.
+- **Shorter holdings on a phone.** On a Stocks & Shares account's page, each
+  instrument's figures now sit on the same line as their labels, at the right,
+  instead of underneath, so each instrument takes about a quarter less room.
+  Figures are never broken across lines, and a price's date reads "30 Nov".
+- **Buttons no longer run across a page's title on a phone.** On a Stocks &
+  Shares account's page, "Open account" and "Remove from Portfolio Quick View"
+  were drawn over the back link and the account's name. On a phone, buttons
+  that do not fit beside a page's title now go on the line under it.
+- **By account keeps its key beside the chart.** On a phone, the By account
+  chart on Stocks & Shares now has its list of accounts to the right, as By
+  holding does, with a long account name wrapping in place rather than pushing
+  the list underneath.
+- **Put reconciliation findings right from Reconcile cash.** Tick the findings
+  WealthHorizon can correct, such as a trade's missing cash entry or a
+  duplicate. Preview what they would do to your cash, holdings and account
+  value, and the difference they would leave, then apply them together. Any
+  deletion can be undone. Any finding can be marked investigated or deferred,
+  with a note, and **History** shows each balance recorded and each set of
+  corrections.
+- **A clearer summary after every import.** It now shows New, Already
+  imported, Conflicts requiring review and Rejected, and you can open each
+  conflicting or rejected row to see why. A transaction your provider has
+  changed since you imported it is now shown as a conflict for you to check,
+  instead of being quietly skipped. The summary also gives the dates the file
+  covers, and warns when a month or more before them has nothing recorded.
+- **Link a hand-typed payment to its trade, and edit entries, from Reconcile
+  cash.** Some withdrawals are typed in by hand for money a trade already
+  took. Such a withdrawal can now become the trade's cash entry instead of
+  being deleted. Your entry and its description are kept, and the duplicate
+  the trade created is removed. Any finding's entry can also be edited (date,
+  amount, memo, and a trade's quantity and price) without leaving the
+  reconciliation, which then works itself out again.
+
+---
+
 ## B1590
 
 *1 December 2026*
