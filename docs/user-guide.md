@@ -438,7 +438,8 @@ time.
 
 ## 12. Help and feedback
 
-- **Help**, in the top bar, explains the page you are on.
+- **Help**, in the top bar, explains the page you are on: each entry is a
+  short heading you tap to read, with **Show all** for the rest.
 - **Ask Alfred**, the chat button (bottom right on a computer, at the top on
   a phone), answers questions about your own money in plain words: what you
   spent on subscriptions this month, which bills are due, how your net worth
@@ -465,6 +466,10 @@ time.
   write to me. Files are kept for 30 days unless you change it there (1 to
   365). On Windows they are in `C:\ProgramData\WealthHorizon\logs`; with
   Docker, in `data/logs` next to your `docker-compose.yml`.
+- **An error reference.** When something fails on the server, the message
+  ends with a short reference such as `Reference a1b2c3d4`. Quote it when you
+  report the problem: the same reference is in the log file, beside what
+  happened.
 - **About WealthHorizon** shows your build number, with a button to copy it
   when you write to me.
 - **What's new** in the app lists the changes in your build, and WealthHorizon
