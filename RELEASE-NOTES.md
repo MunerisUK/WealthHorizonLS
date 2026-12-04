@@ -20,6 +20,86 @@ Back up before every update.
 
 ---
 
+## B1646
+
+*4 December 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1646.exe` on the
+  [B1646 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1646).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1646`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **An account with years of history opens quickly.** On an account of ten
+  thousand transactions, a page of the register could take more than half a
+  minute to appear. It now takes a fraction of a second.
+- **System Admin's tabs fit a phone.** The "More" button at the end of the tab
+  strip ran off the edge of the screen. Where two tabs do not fit beside it,
+  one is shown and the rest are in More.
+- **The Accounts list fits a narrow window.** In a browser window about as
+  wide as a tablet, the Edit button at the end of each row was cut off. The
+  list now leaves out the wrapper column, and then the type column, where
+  there is no room for them.
+- **A request that makes no sense is refused with a reason.** Saving a
+  transaction or an account, importing a file or reconciling cash with a value
+  of the wrong kind (an amount that is not a number, a date that is not a
+  date) used to end in a server error, or was sometimes saved wrongly. It is
+  now refused with a message naming the field.
+- **A save made of several steps can no longer be left half done.** Some saves
+  wrote in several steps, for example replacing a tax profile's bands,
+  changing a password and signing out other devices, or applying several
+  corrections in Reconcile cash. If a later step failed, the earlier ones
+  stayed. These now succeed or fail as a whole.
+- **A penny no longer goes astray in a converted trade.** A trade's cash entry
+  in another currency was worked out in a way that could round a half-penny
+  down, so £1.005 became £1.00 where your broker shows £1.01. Reconciliation
+  figures and trade cash entries are now worked out exactly.
+- **An investment account opens faster.** Its reconciliation status was worked
+  out from every transaction on each visit. The result is now kept and worked
+  out again only when the account's records change.
+- **Changes that reported success but were not saved.** In 19 places (deleting
+  or splitting transactions, merging accounts or holdings, pairing a cash
+  side, joining a household and others), WealthHorizon wrote an audit entry as
+  part of the change. If that entry could not be written, the whole change was
+  undone while the screen said it had worked. The change is now kept and the
+  failure is recorded in the log.
+- **Failures that left no trace now reach the log.** About 200 background
+  steps (scheduled backups, audit entries, exchange-rate and logo refreshes
+  and more) used to fail silently. Each now writes a line to the log saying
+  what it was doing and why it failed.
+- **AI Assistance keeps what you type as the page opens.** On System → AI
+  Assistance, anything typed into a connection's Model, Address or Key in the
+  first instant after the page appeared could be wiped a moment later, leaving
+  Save connection greyed out. What you type now stays.
+- **Trading 212 by its proper name.** The import screen, an account's page and
+  the help called it by the wrong name.
+
+Added or enhanced:
+
+- **A second lock keeping households apart.** Each household's accounts and
+  transactions were kept separate by the program alone. The database now
+  enforces it too: while you are signed in, it will only show or change your
+  own household's accounts and transactions, even if a part of the program
+  were to ask for more. Nothing changes in what you see.
+- **Reconciliation status on the Accounts list.** Each investment account now
+  shows beside its name whether it is Reconciled, needs attention, is Out of
+  balance or is Not verified. Before, you had to open the account to see it.
+- **A reference on server errors.** When something fails on the server, the
+  message now ends with a short reference such as "Reference a1b2c3d4". The
+  same reference appears in the log file (System Admin → Settings → Log
+  files), so a report can be matched to exactly what happened.
+- **Help you can scan.** The help for a page (the ? button) used to be one
+  long numbered list, on some pages sixty paragraphs. Each entry now shows as
+  a short heading. Tap one to read it. The first five are listed, with **Show
+  all** for the rest. Nothing has been removed.
+- **WealthHorizon opens faster.** The first screen after signing in downloads
+  well under half of what it did, because the help text now loads when you
+  first open Help.
+
+---
+
 ## B1635
 
 *2 December 2026*
