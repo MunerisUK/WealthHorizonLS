@@ -231,7 +231,10 @@ summary, and can include your bank accounts.
 
 **Watch accounts**, as in Money: an investment account with nothing in it
 can be made a watch account with the **Watch account** switch in its
-settings. It follows investments without holding any, and is marked with
+settings, and importing a Money file brings its watch account across as one,
+with its investments and their memos. If the account holds anything, Save (or
+the import's finished screen) says what, and nothing changes until you've
+dealt with it, for example with **Delete all transactions**. It follows investments without holding any, and is marked with
 binoculars. On Portfolio Manager each investment it watches shows its price,
 change, returns and your memo, with no quantity or value, and it adds nothing
 to any total. Add one with **Watch an investment**; the ✕ on a row stops
