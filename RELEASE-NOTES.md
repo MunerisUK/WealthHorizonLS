@@ -20,6 +20,39 @@ Back up before every update.
 
 ---
 
+## B1652
+
+*5 December 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1652.exe` on the
+  [B1652 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1652).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1652`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **Switching on Watch account saves, or says why not.** Turning on Watch
+  account for an account that holds anything used to fail with "changed on
+  another device", and every Save after that failed too. Now Save says what
+  the account holds, for example "Notes holds 3 transactions", and changes
+  nothing until you've dealt with it.
+- **What's new no longer says "Not yet built".** The top section of What's new
+  was headed Unreleased and marked "Not yet built", although everything in it
+  was already running on your server. It is now headed Latest changes and
+  marked "In this build", and the line at the top says the same.
+
+Added or enhanced:
+
+- **Your Money watch account comes across.** Importing a Money file now brings
+  its watch account (the binoculars) in as a WealthHorizon watch account, with
+  the investments it watches and their memos. Money's records in it are left
+  out, as a watch account holds no money, and the finished screen says what
+  came across. Importing onto an account you already have that holds anything
+  leaves it as it is and says why.
+
+---
+
 ## B1646
 
 *4 December 2026*
