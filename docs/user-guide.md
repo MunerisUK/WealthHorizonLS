@@ -226,8 +226,10 @@ every holding as Money's Portfolio Manager does: each account a heading, its
 holdings beneath, its cash and its total. **Customise view…** chooses the
 accounts, the columns (Money's, and more from your trades and prices, such as
 total return over a week to three years), the grouping and the sort, and you
-can save the layout under a name. **Portfolio Quick View** is the shorter
-summary, and can include your bank accounts.
+can save the layout under a name. **Find** narrows the page to the
+investments whose name, symbol or memo has what you type, and the totals
+follow. **Portfolio Quick View** is the shorter summary, and can include your
+bank accounts.
 
 **Watch accounts**, as in Money: an investment account with nothing in it
 can be made a watch account with the **Watch account** switch in its
@@ -367,6 +369,12 @@ This is where a lot of the work in WealthHorizon has gone, with the UK first.
 spending, spending by category and payee, budgets, account balances, loan
 terms, investment performance and tax-related transactions. You can customise
 a report and print it or save it as a PDF.
+
+**Monthly Income and Expenses** is Money's cross-tab: each category down the
+side, income above expenses, the months across, with a total for every row and
+column and what was left each month. **Investment Income** is the same layout
+for what each investment paid in dividends. In **Customise**, **Columns**
+turns the months into quarters or years.
 
 **Tax Summary** puts one person's tax year together from your own records:
 where they are recorded as resident and the days they recorded in each

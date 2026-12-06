@@ -20,6 +20,49 @@ Back up before every update.
 
 ---
 
+## B1658
+
+*6 December 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1658.exe` on the
+  [B1658 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1658).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1658`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **The Dividend Tracker adds up your dividends, in your own tax years.**
+  Dividends brought in from Money counted as nothing in the tiles and the
+  chart, so they read $0 beside a full list. They now count, in your
+  household's currency (converted at the day's rate where they were paid in
+  another). The years are your own country's tax years: calendar years in the
+  US, from 6 April in the UK. A dividend with no exchange rate on file is
+  listed but left out of the totals, and the page says how many.
+
+Added or enhanced:
+
+- **The daily licence check proves it holds the key.** It now sends the
+  licence key with its request, as the licence server requires before it hands
+  out a renewed key. Nothing changes on screen: renewals are still picked up
+  by themselves, and Move this licence still frees the installation.
+- **Monthly Income and Expenses, as Money drew it.** The report is now Money's
+  cross-tab: each category down the side, income above expenses, the months
+  across, with a total for every row and column and what was left each month.
+  Customise turns the months into quarters or years. It used to open the Cash
+  flow page instead.
+- **Investment Income report.** The same layout for your investments: what
+  each one paid in dividends, month by month (or by quarter or year), with
+  totals, using the Dividend Tracker's figures. It is under Investment on the
+  Reports page.
+- **Find on Portfolio Manager.** A Find box narrows the page to the
+  investments whose name, symbol or memo has what you type, so a ticker, part
+  of a fund's name or a word you keep in your memos brings up just those
+  holdings. The totals follow, adding up only what is found. Clear the box to
+  see everything again.
+
+---
+
 ## B1652
 
 *5 December 2026*
