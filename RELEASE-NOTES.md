@@ -20,6 +20,32 @@ Back up before every update.
 
 ---
 
+## B1662
+
+*6 December 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1662.exe` on the
+  [B1662 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1662).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1662`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **Install WealthHorizon on a NAS in any folder.** The operations menu
+  (`wh-ops.sh`) always used one fixed folder, and changing it in the script
+  did not last: the next update put the old folder back. Now you can choose
+  the folder on the first install, and the script then finds its own folder
+  every time after, nightly backups included. The runbook also explains how to
+  move the database to another disk later.
+- **Notes in your investment accounts show on Portfolio Manager.** Notes kept
+  in Money as made-up investments named "-- NOTE --" (a beneficiary, a cash
+  sweep) now appear behind the ⓘ beside each account's name, with their memos,
+  in your real investment accounts as well as a watch account. Before, only a
+  watch account's notes showed. They hold nothing, so no figure changes.
+
+---
+
 ## B1658
 
 *6 December 2026*

@@ -242,6 +242,12 @@ change, returns and your memo, with no quantity or value, and it adds nothing
 to any total. Add one with **Watch an investment**; the ✕ on a row stops
 watching it.
 
+**Notes kept in Money as investments.** If you kept notes in Money as made-up
+investments named "-- NOTE --" (a beneficiary, a cash sweep), they come across
+with their memos and show behind the **ⓘ** beside the account's name on
+Portfolio Manager, in any investment account or watch account. They hold
+nothing, so no figure changes.
+
 **Checking an investment account's cash.** On an investment account with a
 cash side, **⋯ → Check the cash side of trades** lists trades and dividends
 whose cash entry is missing or wrong and puts right the ones you tick.
