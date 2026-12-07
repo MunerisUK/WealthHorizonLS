@@ -20,6 +20,127 @@ Back up before every update.
 
 ---
 
+## B1714
+
+*7 December 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1714.exe` on the
+  [B1714 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1714).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1714`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **A pension in another currency is counted at what it is worth.** A pension
+  or income entered in euros or dollars went into the plan, and its tax, as
+  the same number of pounds. It is now converted at the latest exchange rate,
+  so a plan with foreign pensions will show different income than before.
+- **A backup now carries your reminders, estate records and more.** Dated
+  events on Renewals, the tax calendars you switched on, your will and gift
+  records, saved import mappings, scenarios, saved reports and alert rules
+  were left out of a backup, so a restore on another computer came back
+  without them. They are in it now, and a document keeps what it is and what
+  it is filed with.
+- **A report could not be saved as a spreadsheet once a licence had lapsed.**
+  With the evaluation over or a licence unconfirmed, Export to Excel on a
+  report was refused although nothing else about reading your data was. It
+  works now.
+- **Start again's remembered account settings reach the Money import, and
+  Merge duplicate accounts finds them again.** When you used Start again
+  keeping your settings, each account's type, currency and tax wrapper were
+  saved for the next import, but the import's review step was refused them
+  every time, so it started from scratch. Merge duplicate accounts was refused
+  the same way and said it could not look for duplicates. Both work now.
+
+Added or enhanced:
+
+- **Know how old a value is, and where it came from.** Adding a valuation now
+  asks whether the figure was typed in, read from a statement, imported or an
+  estimate. An account whose value is 13 months old or more is marked on the
+  Accounts list and on its own page, so an old figure isn't mistaken for a
+  current one. The valuation history is drawn by date, and the line breaks
+  where more than 13 months passed with nothing recorded.
+- **Pension income by country in your plan.** Under the drawdown plan, the
+  year's pensions are now added up by the country each is paid from, with a
+  plain note on how the tax is worked out.
+- **Say what a document is, and where the original is.** On Documents, press
+  Details to mark a file as a passport, a will, a policy and so on, with its
+  country, when it expires and where the original is kept.
+- **A document that expires reminds you.** Give a document an expiry date and
+  it appears on Renewals with reminders, earlier for a passport than for a
+  policy. Change the date and the reminder moves with it.
+- **One document, several accounts and people.** A document can now be filed
+  with more than one account and with people, such as a joint statement or a
+  will. Taking it away from one of them never deletes it.
+- **Encrypt a document before it leaves your device.** On Documents, an owner
+  can switch on document encryption with a passphrase. A file you tick Encrypt
+  for is sealed on your device, so what is stored cannot be read by anyone
+  without the passphrase. You are shown a recovery code once: write it down.
+  If the passphrase and the code are both lost, those documents cannot be
+  opened by anyone, so this is switched off until you choose it.
+- **Undo an import.** Brought in the wrong file, or the right file into the
+  wrong account? The last screen of an import now has Undo this import, and
+  Import Profiles lists your recent imports with Undo beside each. It removes
+  exactly what that file added and leaves everything else, and what it removes
+  is kept under Recently deleted. It is not offered once any of the file's
+  transactions has been reconciled.
+- **Take everything away.** Backup & Restore now has Take everything away:
+  your records as CSV files any spreadsheet opens, as JSON for another
+  program, and as a PDF summary to read or print. It works whatever the state
+  of your licence, so your records are never locked in. It holds what you can
+  see; the documents themselves stay in a backup.
+- **An insurance register, and what has no policy.** On Renewals, say what
+  kind of cover a policy is and what it insures, and the new Insurance card
+  lists your policies by property, vehicle and person. It also lists a house
+  with no home policy, a let property with no landlord policy, a vehicle with
+  no policy, and dependants when no life policy is recorded. Dismiss a line
+  with a reason if it does not apply. It reports what you have recorded and
+  does not recommend cover. Mark a property as let on its account.
+- **Name an executor or attorney, and choose what they see.** On Nominees, say
+  whether somebody is your nominee, your executor or your attorney, and limit
+  what opens to them: everything, only the accounts in the countries you
+  choose, or only the kinds of record you choose, such as documents and estate
+  records. Until access opens they see only that they have been named.
+- **What an executor would need for each account.** Readiness now keeps, for
+  every account, the country it is in, which will covers it, who it goes to
+  and who to ring, and shows how many accounts say where they are and who to
+  ring. Accounts short of something are listed first, with a Fill in button.
+- **An estate pack.** Readiness can now make what an executor or attorney
+  would be handed: what is owned and owed, policies, income pensions,
+  documents and who to ring, grouped by country, as a PDF and as data. Make
+  one yourself to check it. Somebody you have named makes one once access has
+  opened, holding only what you limited them to. The values are estimates as
+  recorded, not probate valuations.
+- **Open access if you stop signing in.** On Nominees, an owner can choose a
+  number of days, from 30 to 180. If no owner signs in for that long, access
+  opens to the nominees you tick, each seeing only what you limited them to.
+  Every owner is emailed 14, 7 and 1 day before, and signing in starts the
+  count again. Nothing opens unwarned. It needs email to be set up, and is
+  switched on again after a restore on another computer.
+- **Let Property: the landlord's records.** A new page under Money. Mark a
+  property as let on Accounts and it appears there with its tenancies (who
+  lives there, the dates, the rent and the deposit), the dates you keep for it
+  (a tenancy ending, a gas safety certificate, a licence), and a ledger of
+  rent received, expenses and finance costs. Add entries by hand or bring in a
+  CSV. Each property shows the tax year's rent, expenses and finance costs
+  added up. A tenancy's end date goes on Renewals with reminders.
+- **Let property in the Tax Summary.** The Tax Summary now takes each let
+  property's rent, expenses and finance costs from Let Property, at each
+  person's share, and passes the rental profit to the Tax calculator. Where
+  the United Kingdom works out the tax, mortgage interest is relieved at the
+  basic rate instead of being taken off the rent; the page says which was
+  done. The calculator has a new box, Residential finance costs.
+- **Access tokens and a read-only API.** On My Account you can make a token
+  for a spreadsheet, a script or an assistant of your own to read your
+  household's records: accounts, transactions, holdings, net worth history and
+  the rest. A token only reads, sees only what you can see, always has an end
+  date, can be limited to some kinds of record, and can be stopped at any
+  time. It is shown once when you make it. What a program can ask for is
+  described at `/api/v1/openapi.json` on your installation.
+
+---
+
 ## B1682
 
 *7 December 2026*
