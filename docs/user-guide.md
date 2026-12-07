@@ -143,6 +143,14 @@ Money line by line:
 - the **Not counted** column shows Money's scheduled items that were never
   entered. They come across, but no balance counts them, just as in Money.
 
+**Regular loan payments.** Each scheduled loan payment in your Money file
+comes across as a loan payment on **Recurring**: one payment from the account
+it is paid from that splits itself each time into the period's interest, the
+principal and any extras such as escrow. A Money file does not hold the loan's
+interest rate, so add it on the loan account. Nothing is posted until you press
+**Enter payment** or switch it to post automatically. To set one up by hand:
+**Recurring → New loan payment**.
+
 Splits, memos, payees and categories all come across, and Money's
 `Parent : Child` categories become a proper hierarchy. Money's **EXPENSE** and
 **INCOME** are not brought across as categories: each category is filed at the
@@ -244,9 +252,11 @@ watching it.
 
 **Notes kept in Money as investments.** If you kept notes in Money as made-up
 investments named "-- NOTE --" (a beneficiary, a cash sweep), they come across
-with their memos and show behind the **ⓘ** beside the account's name on
-Portfolio Manager, in any investment account or watch account. They hold
-nothing, so no figure changes.
+with their memos and show as rows at the top of their account on Portfolio
+Manager, as Money shows them, in any investment account or watch account.
+They hold nothing, so no figure changes. To have them behind the **ⓘ** beside
+the account's name instead, untick **Show notes as rows, as Money does** under
+**Customise view**.
 
 **Checking an investment account's cash.** On an investment account with a
 cash side, **⋯ → Check the cash side of trades** lists trades and dividends
@@ -404,6 +414,24 @@ Go to **Tools → Backup & Restore**:
   passphrase. Do not lose the passphrase: nobody can open the backup without it.
 - **Schedule** makes backups automatically, daily, weekly or monthly.
 - **Restore** brings a backup back.
+
+**All data** is the whole household: accounts and transactions, investments
+and their trades, valuations, loan details, plans and pensions, recurring
+items, budgets, goals and your documents. Restore it on another computer and
+everything is there. Backups made by earlier builds still restore.
+
+**How many are kept.** As Money did, a schedule keeps the newest backup of
+each of the last so many days, weeks and months. You choose the numbers under
+**Keep** on the **Schedule** tab; they start at 7 days, 6 weeks and 24 months,
+about 35 backups reaching two years back. This applies to the schedule's own
+backups, in WealthHorizon and in its folder. Backups you take yourself, and
+the one taken before **Start again**, are never removed by it.
+
+**A backup when WealthHorizon stops.** On Windows, WealthHorizon also takes a
+backup when it stops (for an update, a restart or the computer shutting
+down), as Money did on exit, unless one was taken in the last hour. It needs
+a schedule, and goes wherever the schedule's backups go. Switch it off with
+**Also back up when WealthHorizon stops** on the **Schedule** tab.
 
 - **Snapshots** keeps the backups stored inside WealthHorizon, including the
   one taken before **Start again**. **Download** saves one as a file.

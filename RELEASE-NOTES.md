@@ -20,6 +20,124 @@ Back up before every update.
 
 ---
 
+## B1682
+
+*7 December 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1682.exe` on the
+  [B1682 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1682).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1682`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **The backup folder you choose on Docker is the one used.** Setup asked for
+  a folder for database backups, saved it, and then put the backups beside the
+  app anyway. They now go where you said. If you named a folder when you set
+  up, check it with option 20 of the ops menu.
+- **A backup now holds your whole household, and restores on another
+  computer.** Backup & Restore's **All data** backup, and every scheduled one,
+  used to carry accounts, transactions, prices and documents only. It left out
+  investment trades, valuations, loan details, plans and pensions, recurring
+  items, budgets, savings goals and card cycles. On another computer it would
+  not restore at all once you had made a transfer. It now carries all of
+  these, and loan payments, the months you left out, minimum planned balances
+  and the funding day. Restoring it, or using Start again, also no longer
+  fails when a recurring item has a category or payee. Backups you already
+  have still restore. A restore never adds a member or changes anyone's role,
+  and anything in a file that points at another household's records is left
+  out.
+
+Added or enhanced:
+
+- **Choose where your data is kept.** On Windows, the installer now asks where
+  to keep the database and your documents, so they can go on another drive.
+  Run the installer again later and pick a different folder, and WealthHorizon
+  moves your data there the next time it starts, checks the copy and keeps the
+  old one until you delete it. On Docker, setup asks for the data folder and
+  the backup folder, and a new option 20 in the ops menu shows where both are,
+  moves the data for you, or switches to a folder that already holds your
+  data, such as one copied from another machine. System Admin, Where your data
+  is, names the folder and says how to change it.
+- **Notes show as rows on Portfolio Manager, as in Money.** Notes kept in
+  Money as made-up investments named "-- NOTE --" are now listed as rows at
+  the top of their account, with their memo and no figures, instead of being
+  tucked behind the ⓘ beside the account's name. They still add nothing to any
+  total. To have them behind the ⓘ again, untick **Show notes as rows, as
+  Money does** under Customise view → Grouping.
+- **Loan payments that split themselves, as in Money.** Recurring → New loan
+  payment sets up a regular payment from your checking account into a loan or
+  mortgage, with any escrow or fees taken out of it. Each payment is entered
+  as one transfer from checking, with the interest since the last payment
+  worked out from the loan's rate and charged on the loan, so the loan goes
+  down by exactly the principal. Enter payment enters the next one and says
+  how it split, or switch on Auto-enter to have each one entered on its due
+  date.
+- **Your regular loan payments come across from Money.** Each scheduled loan
+  payment in your Money file now comes in as a loan payment on Recurring, with
+  its amount, how often, the next date and any escrow or fee lines, and it
+  splits itself into interest and principal each time it is entered. Set the
+  loan's interest rate first: Money doesn't keep it in the file, and the
+  finished screen reminds you. Nothing is entered automatically until you
+  switch Auto-enter on.
+- **Roles for everyone in the household.** A member can now be an Owner, a
+  Partner, a Viewer, an Adviser or a Child. A Viewer sees the household and
+  changes nothing. An Adviser, such as your accountant, sees it, changes
+  nothing and can take reports away. An owner changes a role on the Family
+  page and it takes effect straight away, and a household can have more than
+  one owner. The page also shows who can do what, and gives owners a list of
+  household activity: who joined, who was invited or removed, each change of
+  role and each backup or export.
+- **Keep an account to yourself.** An account can now be private to you, or
+  shared with people you choose, from the ⋯ menu on the account's page. An
+  account other people can't see is left out of their lists, totals, search
+  and exports; they are told only that an account is hidden. A padlock marks
+  one that isn't the whole household's. An owner can also limit a member to
+  the accounts of some countries or of some people, on the Family page. A
+  household backup still contains private accounts.
+- **Backups kept as days, weeks and months, and a backup when WealthHorizon
+  stops, as Money did.** A backup schedule now keeps the newest backup of each
+  of the last 7 days, 6 weeks and 24 months (you can change the numbers),
+  about 35 backups reaching two years back. This applies to the schedule's own
+  backups, both those kept in WealthHorizon and its files in your folder, such
+  as OneDrive. Backups you take yourself, and the one taken before Start
+  again, are no longer removed by a schedule. On the Windows app,
+  WealthHorizon also takes a backup when it stops for an update, a restart or
+  the computer shutting down, unless one was taken in the last hour. A new
+  schedule runs daily. Set it up under Backup & Restore → Schedule.
+- **Reminders for every date that matters, to the right person.** Each row on
+  Renewals can now say what kind of date it is (a renewal, an expiry, a fixed
+  rate ending, a review, a tax deadline), who in the household is responsible,
+  who it is about, and when to be reminded: 90, 30 and 7 days before, say,
+  instead of once. Reminders arrive by email and at a new bell beside Help,
+  and stop when you press Done, which keeps a note of what was done and a
+  document as evidence.
+- **Your dates in your own calendar.** Renewals → In your own calendar makes a
+  private link for Google Calendar, Outlook or Apple Calendar. It carries
+  names and dates only, shows only what you can see, and stops working the
+  moment you stop it or make a new one.
+- **Tax deadlines for the UK, Jersey and Jamaica.** Switch a country on under
+  Renewals → Tax deadlines and its personal filing and payment dates appear as
+  events, each linked to the tax authority's page. A diary, not tax advice.
+- **A fixed rate ending adds itself.** When a loan or mortgage has a fixed
+  rate with an end date, its end appears on Renewals with reminders 180, 90
+  and 30 days before. The home page's Coming up now says why a fixed rate
+  ending, or a policy that renews by itself, needs acting on.
+- **Income pensions, beside your net worth.** Net Worth now lists every
+  pension that pays an income rather than being a pot (final salary, state
+  pension, annuity) as so much a year, from when, with the country it is paid
+  from. It warns when one looks to be in the plan twice. You can now say which
+  country and currency a final-salary pension or a pension income is paid in,
+  under Planning.
+- **A final-salary pension is no longer counted in your net worth.** What was
+  paid into a defined-benefit scheme is not money you hold, so those accounts
+  are now left out of net worth and labelled Income pension. If your net worth
+  fell with this update, it fell by what had been paid in to them. To count
+  one anyway (a transfer value, say), press Include beside it on Net Worth.
+
+---
+
 ## B1662
 
 *6 December 2026*
