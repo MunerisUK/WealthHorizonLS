@@ -143,6 +143,13 @@ Money line by line:
 - the **Not counted** column shows Money's scheduled items that were never
   entered. They come across, but no balance counts them, just as in Money.
 
+**Undo an import.** If you brought in the wrong file, or the right file into
+the wrong account, press **Undo this import** on the import's last screen, or
+**Undo** beside it under **Import Profiles**. It removes exactly what that file
+added and leaves everything else, and what it removes is kept under **Recently
+deleted**. It is not offered once any of the file's transactions has been
+reconciled.
+
 **Regular loan payments.** Each scheduled loan payment in your Money file
 comes across as a loan payment on **Recurring**: one payment from the account
 it is paid from that splits itself each time into the period's interest, the
@@ -454,6 +461,11 @@ again**: it keeps the space for reuse, and Start again stores a complete
 backup first. **System Admin → Licence & storage → Where your data is** says
 how much of the size is backups, and **Give the space back** compacts the
 database and shows the size before and after.
+
+**Take everything away**, on **Backup & Restore**, gives you your records as
+CSV files any spreadsheet opens, as JSON for another program, and as a PDF
+summary to read or print, whatever the state of your licence. The documents
+themselves stay in a backup.
 
 **Download my data**, under **People & access → Account Access**, gives you a
 file of everything WealthHorizon holds about you and your household at any
