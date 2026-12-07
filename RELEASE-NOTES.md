@@ -20,6 +20,59 @@ Back up before every update.
 
 ---
 
+## B1724
+
+*7 December 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1724.exe` on the
+  [B1724 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1724).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1724`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **A restore keeps your categorisation rules and reconciliations.** Restoring
+  a backup used to remove the rules that sort transactions into categories,
+  your statement reconciliations (so no transaction was ticked off against a
+  statement any more), plan baselines and a few other records, without saying
+  so. A backup now carries them and a restore puts them back. A backup taken
+  before this version does not hold them: take a new one before restoring an
+  old one over a household whose rules you want to keep.
+- **Importing a password-protected Money file no longer says WealthHorizon
+  can't be reached.** After you typed the password, your browser read the file
+  from the disk again to send it, and if Money (open beside it) or OneDrive
+  had changed the file in between, the browser refused, and the page said
+  "Your browser could not reach WealthHorizon". The file is now read once,
+  when you choose it, and that copy is what is sent. A file that can't be read
+  at all now says so, and to close Money and choose it again. Money doesn't
+  need to be open to import: it's best closed.
+
+Added or enhanced:
+
+- **Connect your own assistant.** Where your administrator allows it, an
+  assistant you already use can read your records over MCP at `/api/mcp`, with
+  an access token from My Account. It only reads, sees only what you can see,
+  and is never given dates of birth or a contact's phone or email.
+- **The assistant does not recommend investments.** Ask Alfred what to buy,
+  sell or hold and it says it cannot recommend that, and offers what it can
+  answer. An explanation from a connected model that reads as a recommendation
+  is no longer shown; you get WealthHorizon's own breakdown.
+- **Tax calculators without signing in.** The sign-in page has a link to quick
+  tax estimates for the United Kingdom, Jersey and Jamaica. Pick a country,
+  type the year's amounts and see the tax and each step that led to it. No
+  account is needed, nothing you type is saved, and it is an estimate from
+  template rates, not tax advice.
+- **Every export is in the household's activity.** Household activity on the
+  Family page now lists each file a member takes away, in words: the list of
+  accounts, an account's transactions, a report spreadsheet, a plan report,
+  prices, tax software figures and the rest, beside the household export, the
+  estate pack and backups. It says what kind of file left and who took it, not
+  which account. A table saved as CSV straight from the screen is made in your
+  browser and is not listed.
+
+---
+
 ## B1714
 
 *7 December 2026*

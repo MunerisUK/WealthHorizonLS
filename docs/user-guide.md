@@ -119,6 +119,13 @@ WealthHorizon reads:
 - an Excel export workbook, a `.qif` file, or a `.csv` **Account Transactions**
   report from Money
 
+**Close Money first.** WealthHorizon reads the `.mny` file itself, so Money
+does not need to be open, and it is best closed (with OneDrive finished
+syncing) before you choose the file. The file is read once, when you choose
+it, so typing the password afterwards still works if the file changes. If the
+file cannot be read at all, WealthHorizon says so: close Money, then choose
+the file again.
+
 Nothing is created until you have checked it. The review screen lists every
 account with what WealthHorizon thinks it is, worked out from the name and the
 file. For each one you can change:
