@@ -20,6 +20,49 @@ Back up before every update.
 
 ---
 
+## B1740
+
+*8 December 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1740.exe` on the
+  [B1740 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1740).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1740`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **A note is no longer listed as an instrument without a price.** After a Money
+  import, notes were counted among the instruments "without a price" and offered
+  to Check tickers. They are left out now; the investments you watch are still
+  listed.
+
+Added or enhanced:
+
+- **Where new builds are, on the About page.** About WealthHorizon (click the
+  build number) now links the releases page, where each new build and its notes
+  are, whether you are signed in or not.
+- **Notes kept in Money, recognised by name.** An investment whose name starts
+  with dashes and the word NOTE ("-- NOTE -- Medicare", with any marks before
+  it) is a note: it comes across from Money in any account, a watch account
+  included, shows as a note row with its memo on Portfolio Manager, and adds
+  nothing to any total. Anything else is an investment, even at nought.
+- **Portfolio Manager keeps its column headings in view.** On a computer or a
+  tablet, Symbol, Name, Market value and the rest stay at the top of the table
+  however far you scroll, as they do on Accounts. On a phone each holding is a
+  card with its own labels, as before.
+- **Search is under Tools.** It moved from Overview to the top of Tools, where
+  Money kept Find. The box at the top of every page searches the same.
+- **Payees are in alphabetical order, and sort as you choose.** The list is A to
+  Z by name. Sort, beside the search box, turns it round to Z to A, or orders it
+  by how many transactions each payee has, most or fewest first. The list has
+  headings, Payee, Web site, Save and Logo, and each column lines up under its
+  heading on every row, the logo beside Upload. On a phone each payee stacks as
+  before. Past 300 payees it says it shows the first 300, not the busiest, as
+  the order is now yours.
+
+---
+
 ## B1734
 
 *8 December 2026*

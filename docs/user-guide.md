@@ -71,7 +71,9 @@ Finding your way around:
   Plan and Renewals), **Portfolio**, **Tax**, **Planning**, **People &
   access**, **Tools** and **System**. It starts across the top; to
   move it, use the four-arrow **Navigation position** button beside your name
-  and choose left, right, top or bottom. The **WealthHorizon logo** takes you
+  and choose left, right, top or bottom. **Search** is at the top of
+  **Tools**, where Money kept Find; the box in the top bar searches the same.
+  The **WealthHorizon logo** takes you
   back to your home page from anywhere. **Help** is in the top bar. On a
   computer, **Ask Alfred** and **Quick Access** float at the bottom right, and
   every page leaves room at the bottom so nothing sits under them; on a phone
@@ -248,7 +250,8 @@ every holding as Money's Portfolio Manager does: each account a heading, its
 holdings beneath, its cash and its total. **Customise view…** chooses the
 accounts, the columns (Money's, and more from your trades and prices, such as
 total return over a week to three years), the grouping and the sort, and you
-can save the layout under a name. **Find** narrows the page to the
+can save the layout under a name. On a computer or a tablet the column
+headings stay at the top as you scroll. **Find** narrows the page to the
 investments whose name, symbol or memo has what you type, and the totals
 follow. **Portfolio Quick View** is the shorter summary, and can include your
 bank accounts.
@@ -269,7 +272,10 @@ watching it.
 investments named "-- NOTE --" (a beneficiary, a cash sweep), they come across
 with their memos and show as rows at the top of their account on Portfolio
 Manager, as Money shows them, in any investment account or watch account.
-They hold nothing, so no figure changes. To have them behind the **ⓘ** beside
+They hold nothing, so no figure changes, and they are never listed among the
+instruments without a price. A note is known by its name: an investment
+whose name starts with dashes and the word NOTE, with any marks before them
+("➽ -- NOTE -- Medicare"). Anything else is an investment, even at nought. To have them behind the **ⓘ** beside
 the account's name instead, untick **Show notes as rows, as Money does** under
 **Customise view**.
 
@@ -535,8 +541,9 @@ time.
   ends with a short reference such as `Reference a1b2c3d4`. Quote it when you
   report the problem: the same reference is in the log file, beside what
   happened.
-- **About WealthHorizon** shows your build number, with a button to copy it
-  when you write to me.
+- **About WealthHorizon** (click the build number at the top) shows your
+  build number, with a button to copy it when you write to me, and a link to
+  the releases page, where every new build and its notes are.
 - **What's new** in the app lists the changes in your build, and WealthHorizon
   tells you when a newer build is out.
 - **Privacy & connections**, under Tools, lists every connection WealthHorizon
