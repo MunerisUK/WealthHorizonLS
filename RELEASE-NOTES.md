@@ -20,6 +20,46 @@ Back up before every update.
 
 ---
 
+## B1734
+
+*8 December 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1734.exe` on the
+  [B1734 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1734).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1734`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **Alfred finds your groceries however you filed them.** Asking "How much did
+  I spend on groceries last month?" answered "no spending" unless a category,
+  payee or memo had the word "groceries" in it. Alfred now also counts
+  payments to the supermarkets WealthHorizon recognises, as the Spending by
+  Kind report already did, and the same for eating out, petrol, energy,
+  insurance and other kinds of spending. It says how many payments it counted
+  by the name, and when it finds nothing it says what it looked for.
+- **Alfred says why it found nothing.** "I found no spending on groceries last
+  month" could mean nothing is recorded for those dates, or that it is
+  recorded under another name, and Alfred did not say which. It now does: it
+  either gives the date of the latest transaction it has ("anything since then
+  has not been imported or entered yet"), or says how much you spent in the
+  period, the categories most of it is filed under, and what it looked for.
+- **Notes in a Money watch account come across.** Notes kept in Money as
+  made-up investments named "-- NOTE --" in a watch account (such as a Notes
+  account) were left out with the watch account's other records, so they never
+  appeared, and the finished screen said none of the transactions were
+  imported. They now come across with their memos and show as note rows at the
+  top of the account on Portfolio Manager, and the finished screen says how
+  many notes came in.
+- **The backup when WealthHorizon stops now runs on Windows.** When the
+  service stopped (for an update, a restart or the computer shutting down),
+  the database shut down at the same moment, so the backup found nothing to
+  back up and the log said "Backup on stop failed". The database now waits
+  until the backup is done before it stops.
+
+---
+
 ## B1724
 
 *7 December 2026*
