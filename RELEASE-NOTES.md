@@ -20,6 +20,93 @@ Back up before every update.
 
 ---
 
+## B1758
+
+*9 December 2026*
+
+- **Windows:** `WealthHorizon-Setup-B1758.exe` on the
+  [B1758 release](https://github.com/MunerisUK/WealthHorizonLS/releases/tag/B1758).
+  Run it over the top of the build you have; your data is kept.
+- **Docker:** tag `B1758`. Back up in the app, then run `docker compose pull`
+  and `docker compose up -d`.
+
+Fixed:
+
+- **An update survives a dropped connection (Docker and NAS installs).** A build
+  that lost its connection while downloading packages stopped the update and
+  could leave one new image beside one old one. Downloads are now retried for
+  longer; if either image still fails to build, both are put back as they were
+  and nothing is restarted; and a build that fails on the network is tried once
+  more on the machine's own network, which is then kept for later builds. Option
+  21 in the operations menu shows and changes this.
+- **Reinvested dividends from a Money QIF file keep their shares.** Money's
+  "ReinvDiv" (and its reinvested capital gains and interest) came across as a
+  cash dividend: the shares it bought never arrived and the cash went up
+  instead. They now come across as reinvested dividends, with their shares at
+  the dividend as their cost, and the cash does not move.
+- **A dividend typed into an investment account names the holding that paid
+  it.** Without one it reached no dividend report, and on an account with a cash
+  register it moved no cash. The form now asks for the instrument, and the
+  dividend counts in the Dividend Tracker, dividend tax and the holding's
+  income, and is paid into the cash register.
+- **A reinvested dividend no longer lowers the account's cash.** On an
+  investment account with no separate cash register, typing one took its amount
+  out of the cash with nothing paid in.
+- **US dividends count every cash dividend.** The 1099-DIV figure on Capital
+  gains left out each dividend paid into an account's cash register.
+- **Portfolio Manager scrolls once, and keeps its headings to the last row.**
+  The table scrolled in its own box with its headings pinned, then near the
+  bottom the page scrolled on and took the headings away. The page now does the
+  scrolling, as on Accounts, and Symbol, Name, Market value and the rest stay at
+  the top all the way down. On a tablet the cells are a little tighter so the
+  columns fit. Only where more columns are chosen than the screen is wide does
+  the table still scroll in its own box.
+
+Added or enhanced:
+
+- **Payees sort by their headings, and show how many transactions each has.**
+  Click Payee to sort A to Z, and again for Z to A, as the headings on Accounts
+  do; click Transactions, a new column, for the busiest first, and again for the
+  fewest. The Sort drop-down beside the search box has gone. On a phone, where
+  there are no headings, Sort by and an arrow above the list do the same, as on
+  an account's register.
+- **The operations menu says which machine it is on.** The first line of
+  `wh-ops.sh` now shows the server's name and addresses, so a live machine and a
+  test machine can be told apart before an update or a restore.
+- **A reinvested dividend is a dividend and a buy, linked.** As in Money, it is
+  now saved as the dividend paid into the account's cash, as income, and the buy
+  of the new shares out of that cash, so only what is left over stays. The two
+  are one: deleting either deletes both. Reinvested dividends saved before this
+  build have been turned into the pair once, with the same holdings, cost and
+  dividend income; on an account with a cash register the dividend in and the
+  buy out now show there too.
+- **Dividends count as income in Income and Spending.** A dividend paid into an
+  investment account's cash register was left out of Income and Spending, the
+  Monthly Income and Expenses cross-tab, the Transactions report and the
+  tax-line report, and counted only in the Dividend Tracker. It now counts in
+  each, once, under its category, reinvested or paid out; the shares a
+  reinvested dividend bought are not spending. Income figures for a period with
+  dividends will be higher than before by those dividends.
+- **Record a reinvested dividend in one form.** Add → Dividend → Reinvested asks
+  for the dividend, the shares bought and the price (give any two and the third
+  is worked out), with a dealing charge and tax withheld if there were any. It
+  shows what is left in cash and says in a sentence what it will record before
+  you save. The separate Re-invest Dividend type has gone from the list. Opening
+  either half of a reinvested dividend opens this form.
+- **A holding has its own menu, as in Money.** On an investment account's
+  Holdings, ⋯ at the end of a row, or a right-click on it (a long press on a
+  phone), offers Record a buy, Record a sell, Record a dividend and Reinvest a
+  dividend, each with the instrument already chosen, and See investment
+  activities, Price history and Investment details. The same menu is on
+  Portfolio Manager, opening the holding's own account on the action, and on the
+  Dividend Tracker, to record or reinvest a holding's next dividend.
+- **Mark an account or a holding as reinvesting dividends.** Reinvest dividends
+  in an investment account's settings applies to every holding in it; a
+  holding's menu can say yes, no or as the account for that holding alone.
+  Record a dividend then opens on Reinvested for it, and importing a broker's
+  file links a dividend and a buy of that holding on the same day as one
+  reinvested dividend.
+
 ## B1740
 
 *8 December 2026*
