@@ -250,8 +250,10 @@ every holding as Money's Portfolio Manager does: each account a heading, its
 holdings beneath, its cash and its total. **Customise view…** chooses the
 accounts, the columns (Money's, and more from your trades and prices, such as
 total return over a week to three years), the grouping and the sort, and you
-can save the layout under a name. On a computer or a tablet the column
-headings stay at the top as you scroll. **Find** narrows the page to the
+can save the layout under a name. On a computer or a tablet the page
+scrolls as one, as Accounts does, and the column headings stay just under the
+page title down to the last holding; only a layout with more columns than the
+screen is wide scrolls in a box of its own. **Find** narrows the page to the
 investments whose name, symbol or memo has what you type, and the totals
 follow. **Portfolio Quick View** is the shorter summary, and can include your
 bank accounts.
@@ -278,6 +280,20 @@ whose name starts with dashes and the word NOTE, with any marks before them
 ("➽ -- NOTE -- Medicare"). Anything else is an investment, even at nought. To have them behind the **ⓘ** beside
 the account's name instead, untick **Show notes as rows, as Money does** under
 **Customise view**.
+
+**Dividends and reinvested dividends.** Each holding on an investment
+account has its own menu, as in Money: right-click it, or choose **⋯** at the
+end of its row (a long press on a phone). It records a buy, a sell, a dividend
+or a reinvested dividend with the instrument already chosen, and opens the
+holding's activities, price history and details. The same menu is on
+Portfolio Manager and the Dividend Tracker. A reinvested dividend asks for the
+dividend, the shares bought and the price (give any two and it works out the
+third), and is saved as two linked entries: the dividend paid into cash as
+income, and the buy of the shares out of that cash. Deleting either deletes
+both. To have an account reinvest every dividend, turn on **Reinvest
+dividends** in its settings; a holding's menu can say yes or no for that
+holding alone. Dividends count as income in Income and Spending and the
+other income reports.
 
 **Checking an investment account's cash.** On an investment account with a
 cash side, **⋯ → Check the cash side of trades** lists trades and dividends
