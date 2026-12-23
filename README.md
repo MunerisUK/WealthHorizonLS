@@ -109,8 +109,8 @@ your network, your firewall or reaching your server from outside your home.
    but you cannot add or change anything. Whatever happens to the licence
    later, you can always read and export your data.
 
-6. Import your Money file, or start entering accounts. The
-   [user guide](docs/user-guide.md) walks you through it.
+6. Import your Money file, or start entering accounts.
+   [Getting started](docs/user-guide.md) shows how.
 
 ## Install on a QNAP or Synology NAS
 
