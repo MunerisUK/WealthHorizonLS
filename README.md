@@ -233,7 +233,9 @@ has the detail.
    ```
 
 Database changes are applied automatically when the new version starts.
-What changed in each build is in the [release notes](RELEASE-NOTES.md).
+What changed in each build is on the
+[Releases](https://github.com/MunerisUK/WealthHorizonLS/releases) page; builds
+up to B1758 are also in the [release notes](RELEASE-NOTES.md).
 
 To run a particular build instead of the latest, set `WH_TAG` in `.env`, for
 example `WH_TAG=B1047`, and run the two commands again. This is also how you go
